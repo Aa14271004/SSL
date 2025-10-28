@@ -1,0 +1,34 @@
+/share/home/tj06072/ldy/semi-supervised learning/code/softmatch.py:39: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn('You have chosen to seed training. '
+/share/home/tj06072/ldy/semi-supervised learning/code/softmatch.py:46: UserWarning: You have chosen a specific GPU. This will completely disable data parallelism.
+  warnings.warn('You have chosen a specific GPU. This will completely '
+[W socket.cpp:464] [c10d] The server socket has failed to bind to [::]:10055 (errno: 98 - Address already in use).
+[2024-05-20 02:30:31,197 WARNING] USE GPU: 1 for training
+Traceback (most recent call last):
+  File "/share/home/tj06072/ldy/semi-supervised learning/code/softmatch.py", line 331, in <module>
+    main(args)
+  File "/share/home/tj06072/ldy/semi-supervised learning/code/softmatch.py", line 61, in main
+    mp.spawn(main_worker, nprocs=ngpus_per_node, args=(ngpus_per_node, args))
+  File "/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/torch/multiprocessing/spawn.py", line 241, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/torch/multiprocessing/spawn.py", line 197, in start_processes
+    while not context.join():
+  File "/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/torch/multiprocessing/spawn.py", line 158, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 1 terminated with the following error:
+Traceback (most recent call last):
+  File "/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/torch/multiprocessing/spawn.py", line 68, in _wrap
+    fn(i, *args)
+  File "/share/home/tj06072/ldy/semi-supervised learning/code/softmatch.py", line 153, in main_worker
+    model.model = torch.nn.parallel.DistributedDataParallel(model.model,
+  File "/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 798, in __init__
+    _verify_param_shape_across_processes(self.process_group, parameters)
+  File "/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/torch/distributed/utils.py", line 263, in _verify_param_shape_across_processes
+    return dist._verify_params_across_processes(process_group, tensors, logger)
+torch.distributed.DistBackendError: NCCL error in: /opt/conda/conda-bld/pytorch_1704987280714/work/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:1691, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.19.3
+ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+Last error:
+socketStartConnect: Connect to 10.68.2.55<54331> failed : Software caused connection abort
+

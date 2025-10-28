@@ -1,0 +1,798 @@
+/share/home/tj06072/ldy/semi-supervised learning/code/fixmatch.py:42: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn('You have chosen to seed training. '
+/share/home/tj06072/ldy/semi-supervised learning/code/fixmatch.py:49: UserWarning: You have chosen a specific GPU. This will completely disable data parallelism.
+  warnings.warn('You have chosen a specific GPU. This will completely '
+[2024-05-22 06:01:05,101 WARNING] USE GPU: 1 for training
+[2024-05-22 06:01:05,103 WARNING] USE GPU: 0 for training
+[2024-05-22 06:01:05,211 INFO] Number of Trainable Params: 5927466
+[2024-05-22 06:01:05,900 INFO] model_arch: <models.fixmatch.fixmatch.FixMatch object at 0x1525b1627a60>
+[2024-05-22 06:01:05,900 INFO] Arguments: Namespace(save_dir='./saved_models/seed3', save_name='fixmatch_25_75', resume=False, load_path='None', overwrite=True, use_tensorboard=True, epoch=1, num_train_iter=50000, num_eval_iter=2500, num_labels=10, batch_size=32, uratio=7, eval_batch_size=1024, hard_label=True, T=0.5, p_cutoff=0.95, ema_m=0.999, ulb_loss_ratio=1.0, optim='SGD', lr=0.03, momentum=0.9, weight_decay=0.0005, amp=False, clip=0, net='WideResNet', net_from_name=False, depth=28, widen_factor=2, leaky_slope=0.1, dropout=0.0, data_dir='/share/home/tj06072/ldy/semi-supervised learning/process', dataset='none', train_sampler='RandomSampler', num_classes=10, num_workers=1, world_size=2, rank=0, dist_url='tcp://127.0.0.1:10007', dist_backend='nccl', seed=0, gpu=0, multiprocessing_distributed=True, c='config/seed3/fixmatch/fixmatch_25_75.yaml', n_labeled_train_percent=0.25, alg='fixmatch', data_seed=3, distributed=True, bn_momentum=0.0010000000000000009)
+reading data:   0%|          | 0/18 [00:00<?, ?it/s]/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/spectral/io/envi.py:175: UserWarning: Parameters with non-lowercase names encountered and converted to lowercase. To retain source file parameter name capitalization, set spectral.settings.envi_support_nonlowercase_params to True.
+  warnings.warn(msg)
+reading data:   6%|▌         | 1/18 [00:01<00:17,  1.00s/it]reading data:  11%|█         | 2/18 [00:01<00:14,  1.13it/s]reading data:  17%|█▋        | 3/18 [00:02<00:12,  1.19it/s]reading data:  22%|██▏       | 4/18 [00:03<00:11,  1.20it/s]reading data:  28%|██▊       | 5/18 [00:04<00:10,  1.20it/s]reading data:  33%|███▎      | 6/18 [00:05<00:10,  1.17it/s]reading data:  39%|███▉      | 7/18 [00:06<00:09,  1.16it/s]reading data:  44%|████▍     | 8/18 [00:06<00:08,  1.16it/s]reading data:  50%|█████     | 9/18 [00:07<00:07,  1.14it/s]reading data:  56%|█████▌    | 10/18 [00:08<00:06,  1.16it/s]reading data:  61%|██████    | 11/18 [00:09<00:06,  1.16it/s]reading data:  67%|██████▋   | 12/18 [00:10<00:05,  1.16it/s]reading data:  72%|███████▏  | 13/18 [00:11<00:04,  1.16it/s]reading data:  78%|███████▊  | 14/18 [00:12<00:03,  1.15it/s]reading data:  83%|████████▎ | 15/18 [00:12<00:02,  1.17it/s]reading data:  89%|████████▉ | 16/18 [00:13<00:01,  1.17it/s]reading data:  94%|█████████▍| 17/18 [00:14<00:00,  1.20it/s]reading data: 100%|██████████| 18/18 [00:25<00:00,  3.85s/it]reading data: 100%|██████████| 18/18 [00:25<00:00,  1.41s/it]
+  0%|          | 0/17 [00:00<?, ?it/s] 29%|██▉       | 5/17 [00:00<00:00, 46.45it/s] 59%|█████▉    | 10/17 [00:00<00:00, 47.16it/s] 88%|████████▊ | 15/17 [00:00<00:00, 47.54it/s]100%|██████████| 17/17 [00:00<00:00, 47.63it/s]
+[2024-05-22 06:01:45,292 INFO] [!] data loader keys: dict_keys(['train_lb', 'train_ulb', 'eval'])
+reading data:   0%|          | 0/18 [00:00<?, ?it/s]/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/spectral/io/envi.py:175: UserWarning: Parameters with non-lowercase names encountered and converted to lowercase. To retain source file parameter name capitalization, set spectral.settings.envi_support_nonlowercase_params to True.
+  warnings.warn(msg)
+reading data:   6%|▌         | 1/18 [00:00<00:11,  1.45it/s]reading data:  11%|█         | 2/18 [00:01<00:10,  1.46it/s]reading data:  17%|█▋        | 3/18 [00:02<00:10,  1.47it/s]reading data:  22%|██▏       | 4/18 [00:02<00:09,  1.50it/s]reading data:  28%|██▊       | 5/18 [00:03<00:08,  1.57it/s]reading data:  33%|███▎      | 6/18 [00:04<00:07,  1.50it/s]reading data:  39%|███▉      | 7/18 [00:04<00:07,  1.52it/s]reading data:  44%|████▍     | 8/18 [00:05<00:06,  1.57it/s]reading data:  50%|█████     | 9/18 [00:05<00:05,  1.56it/s]reading data:  56%|█████▌    | 10/18 [00:06<00:05,  1.57it/s]reading data:  61%|██████    | 11/18 [00:07<00:04,  1.61it/s]reading data:  67%|██████▋   | 12/18 [00:07<00:03,  1.60it/s]reading data:  72%|███████▏  | 13/18 [00:08<00:03,  1.57it/s]reading data:  78%|███████▊  | 14/18 [00:09<00:02,  1.59it/s]reading data:  83%|████████▎ | 15/18 [00:09<00:01,  1.65it/s]reading data:  89%|████████▉ | 16/18 [00:10<00:01,  1.63it/s]reading data:  94%|█████████▍| 17/18 [00:10<00:00,  1.61it/s]reading data: 100%|██████████| 18/18 [00:20<00:00,  3.20s/it]reading data: 100%|██████████| 18/18 [00:20<00:00,  1.11s/it]
+  0%|          | 0/17 [00:00<?, ?it/s] 29%|██▉       | 5/17 [00:00<00:00, 45.00it/s] 59%|█████▉    | 10/17 [00:00<00:00, 46.23it/s] 88%|████████▊ | 15/17 [00:00<00:00, 46.52it/s]100%|██████████| 17/17 [00:00<00:00, 46.63it/s]
+[2024-05-22 06:03:51,441 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-22 06:04:07,774 INFO] confusion matrix:
+[[0.00140449 0.         0.         0.         0.         0.83356742
+  0.         0.16502809 0.         0.        ]
+ [0.01142857 0.         0.         0.         0.         0.94857143
+  0.         0.04       0.         0.        ]
+ [0.01153213 0.         0.         0.         0.00164745 0.91598023
+  0.         0.06919275 0.         0.00164745]
+ [0.00689655 0.         0.         0.         0.         0.93793103
+  0.         0.05517241 0.         0.        ]
+ [0.         0.         0.         0.         0.         0.90540541
+  0.         0.09459459 0.         0.        ]
+ [0.02457002 0.         0.         0.         0.         0.91154791
+  0.         0.06388206 0.         0.        ]
+ [0.         0.         0.         0.         0.         0.89130435
+  0.         0.10869565 0.         0.        ]
+ [0.         0.         0.         0.         0.         0.46666667
+  0.         0.53333333 0.         0.        ]
+ [0.         0.         0.         0.         0.         0.78947368
+  0.         0.21052632 0.         0.        ]
+ [0.01754386 0.         0.         0.         0.         0.81578947
+  0.         0.16666667 0.         0.        ]]
+[2024-05-22 06:04:07,970 INFO] 0 iteration, USE_EMA: True, {'train/sup_loss': tensor(2.4038, device='cuda:0'), 'train/unsup_loss': tensor(0., device='cuda:0'), 'train/total_loss': tensor(2.4038, device='cuda:0'), 'train/mask_ratio': tensor(1., device='cuda:0'), 'lr': 0.029999999988665375, 'train/prefecth_time': 96.9348984375, 'train/run_time': 29.13654296875, 'eval/loss': tensor(112.8542, device='cuda:0'), 'eval/top-1-acc': 0.1240234375, 'eval/top-5-acc': 0.2607421875, 'eval/precision': 0.02436240926514966, 'eval/recall': 0.14462857392632672, 'eval/F1': 0.02851199933867777, 'eval/AUC': 0.507607429529505}, BEST_EVAL_ACC: 0.1240234375, at 0 iters
+[2024-05-22 06:04:08,038 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/model_best.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-22 06:16:35,906 INFO] confusion matrix:
+[[9.29073034e-01 1.40449438e-03 5.47752809e-02 1.40449438e-03
+  3.51123596e-03 7.72471910e-03 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 1.40449438e-03]
+ [5.71428571e-03 6.28571429e-01 1.48571429e-01 5.71428571e-03
+  0.00000000e+00 2.11428571e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.23723229e-02 1.31795717e-02 8.87973641e-01 3.29489292e-03
+  0.00000000e+00 1.31795717e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.41379310e-01 2.75862069e-02 3.72413793e-01 3.31034483e-01
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 1.37931034e-02
+  0.00000000e+00 1.37931034e-02]
+ [4.05405405e-01 0.00000000e+00 3.24324324e-01 2.70270270e-02
+  2.29729730e-01 1.35135135e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.19410319e-02 8.35380835e-02 1.32678133e-01 1.22850123e-02
+  2.45700246e-03 7.37100737e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 9.78260870e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 9.02173913e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.33333333e-01 0.00000000e+00 7.33333333e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 0.00000000e+00]
+ [8.94736842e-01 0.00000000e+00 1.05263158e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.89473684e-01 1.75438596e-02 8.77192982e-02 5.26315789e-02
+  1.75438596e-02 2.63157895e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.08771930e-01]]
+[2024-05-22 06:16:36,064 INFO] 2500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.1345, device='cuda:0'), 'train/unsup_loss': tensor(0.3618, device='cuda:0'), 'train/total_loss': tensor(0.4963, device='cuda:0'), 'train/mask_ratio': tensor(0.3259, device='cuda:0'), 'lr': 0.029929129837581975, 'train/prefecth_time': 0.09715200042724609, 'train/run_time': 0.20532838439941406, 'eval/loss': tensor(0.6036, device='cuda:0'), 'eval/top-1-acc': 0.8072916666666666, 'eval/top-5-acc': 0.98828125, 'eval/precision': 0.6899245249027842, 'eval/recall': 0.5287762228926427, 'eval/F1': 0.5716259448817202, 'eval/AUC': 0.9460512454858778}, BEST_EVAL_ACC: 0.8072916666666666, at 2500 iters
+[2024-05-22 06:16:36,141 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/model_best.pth
+[2024-05-22 06:28:51,686 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 06:29:06,043 INFO] confusion matrix:
+[[9.15730337e-01 4.91573034e-03 4.63483146e-02 6.32022472e-03
+  7.02247191e-04 7.72471910e-03 2.10674157e-03 0.00000000e+00
+  3.51123596e-03 1.26404494e-02]
+ [1.71428571e-02 9.08571429e-01 4.00000000e-02 0.00000000e+00
+  0.00000000e+00 3.42857143e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.60131796e-02 6.58978583e-03 9.07742998e-01 1.48270181e-02
+  3.29489292e-03 3.29489292e-03 1.64744646e-03 0.00000000e+00
+  4.94233937e-03 1.64744646e-03]
+ [1.51724138e-01 0.00000000e+00 2.06896552e-02 7.86206897e-01
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 2.75862069e-02
+  0.00000000e+00 1.37931034e-02]
+ [2.97297297e-01 0.00000000e+00 3.24324324e-01 2.70270270e-02
+  3.37837838e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [4.91400491e-02 9.82800983e-03 2.45700246e-02 0.00000000e+00
+  4.91400491e-03 9.11547912e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 1.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 8.66666667e-01
+  0.00000000e+00 0.00000000e+00]
+ [5.78947368e-01 0.00000000e+00 1.57894737e-01 2.10526316e-01
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 0.00000000e+00]
+ [2.10526316e-01 1.75438596e-02 4.38596491e-02 2.63157895e-02
+  8.77192982e-03 8.77192982e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.05263158e-01]]
+[2024-05-22 06:29:06,157 INFO] 5000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.1911, device='cuda:0'), 'train/unsup_loss': tensor(0.4083, device='cuda:0'), 'train/total_loss': tensor(0.5993, device='cuda:0'), 'train/mask_ratio': tensor(0.1920, device='cuda:0'), 'lr': 0.029716967212376003, 'train/prefecth_time': 0.097364990234375, 'train/run_time': 0.2011709442138672, 'eval/loss': tensor(0.4092, device='cuda:0'), 'eval/top-1-acc': 0.8785807291666666, 'eval/top-5-acc': 0.9944661458333334, 'eval/precision': 0.7765578620785593, 'eval/recall': 0.729219881344888, 'eval/F1': 0.7407910404288774, 'eval/AUC': 0.9784343772321275}, BEST_EVAL_ACC: 0.8785807291666666, at 5000 iters
+[2024-05-22 06:29:06,232 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/model_best.pth
+[2024-05-22 06:41:36,980 INFO] confusion matrix:
+[[0.94311798 0.00280899 0.03370787 0.00140449 0.00421348 0.00632022
+  0.00210674 0.         0.         0.00632022]
+ [0.02285714 0.87428571 0.06857143 0.         0.         0.03428571
+  0.         0.         0.         0.        ]
+ [0.06095552 0.00494234 0.90444811 0.00329489 0.00823723 0.00988468
+  0.00494234 0.         0.         0.00329489]
+ [0.11724138 0.         0.00689655 0.86896552 0.         0.
+  0.         0.         0.         0.00689655]
+ [0.09459459 0.         0.18918919 0.04054054 0.66216216 0.
+  0.         0.         0.         0.01351351]
+ [0.04176904 0.00982801 0.01719902 0.         0.01228501 0.91646192
+  0.002457   0.         0.         0.        ]
+ [0.         0.         0.         0.         0.         0.01086957
+  0.98913043 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.
+  0.         0.86666667 0.         0.        ]
+ [0.52631579 0.         0.05263158 0.         0.10526316 0.
+  0.         0.         0.31578947 0.        ]
+ [0.18421053 0.02631579 0.02631579 0.         0.01754386 0.
+  0.         0.         0.         0.74561404]]
+[2024-05-22 06:41:37,107 INFO] 7500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0526, device='cuda:0'), 'train/unsup_loss': tensor(0.2617, device='cuda:0'), 'train/total_loss': tensor(0.3143, device='cuda:0'), 'train/mask_ratio': tensor(0.1295, device='cuda:0'), 'lr': 0.029364513711904308, 'train/prefecth_time': 0.0918292465209961, 'train/run_time': 0.20331520080566406, 'eval/loss': tensor(0.3367, device='cuda:0'), 'eval/top-1-acc': 0.9075520833333334, 'eval/top-5-acc': 0.9970703125, 'eval/precision': 0.9098145721245929, 'eval/recall': 0.808664200333704, 'eval/F1': 0.8400329413858663, 'eval/AUC': 0.9849875630559823}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 06:41:37,182 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/model_best.pth
+[2024-05-22 06:53:56,647 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-22 06:54:11,001 INFO] confusion matrix:
+[[5.13342697e-01 1.40449438e-03 4.07303371e-01 0.00000000e+00
+  0.00000000e+00 6.10955056e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 1.61516854e-02]
+ [1.14285714e-02 5.14285714e-01 3.20000000e-01 0.00000000e+00
+  0.00000000e+00 1.25714286e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.63591433e-02 4.94233937e-03 9.20922570e-01 0.00000000e+00
+  0.00000000e+00 2.47116969e-02 1.31795717e-02 0.00000000e+00
+  0.00000000e+00 9.88467875e-03]
+ [6.20689655e-02 4.13793103e-02 3.51724138e-01 4.68965517e-01
+  0.00000000e+00 6.89655172e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.89655172e-03]
+ [5.40540541e-02 0.00000000e+00 5.13513514e-01 0.00000000e+00
+  4.05405405e-01 1.35135135e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [7.37100737e-03 6.38820639e-02 2.77641278e-01 0.00000000e+00
+  7.37100737e-03 5.62653563e-01 7.37100737e-02 0.00000000e+00
+  0.00000000e+00 7.37100737e-03]
+ [1.08695652e-02 0.00000000e+00 1.63043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 8.26086957e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 6.66666667e-02 0.00000000e+00 6.00000000e-01
+  0.00000000e+00 2.66666667e-01]
+ [5.26315789e-02 0.00000000e+00 6.84210526e-01 0.00000000e+00
+  0.00000000e+00 5.26315789e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10526316e-01]
+ [5.26315789e-02 1.75438596e-02 2.80701754e-01 0.00000000e+00
+  1.75438596e-02 2.63157895e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.05263158e-01]]
+[2024-05-22 06:54:11,170 INFO] 10000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0090, device='cuda:0'), 'train/unsup_loss': tensor(0.2372, device='cuda:0'), 'train/total_loss': tensor(0.2462, device='cuda:0'), 'train/mask_ratio': tensor(0.1473, device='cuda:0'), 'lr': 0.028873433234428043, 'train/prefecth_time': 0.09260646057128906, 'train/run_time': 0.20427980041503907, 'eval/loss': tensor(1.4953, device='cuda:0'), 'eval/top-1-acc': 0.6057942708333334, 'eval/top-5-acc': 0.9866536458333334, 'eval/precision': 0.6759436592549795, 'eval/recall': 0.5416925580648226, 'eval/F1': 0.5658439530970671, 'eval/AUC': 0.9143629944592794}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-22 07:06:42,984 INFO] confusion matrix:
+[[0.90870787 0.00140449 0.05688202 0.00280899 0.00772472 0.01053371
+  0.00140449 0.         0.         0.01053371]
+ [0.01142857 0.91428571 0.01142857 0.         0.         0.06285714
+  0.         0.         0.         0.        ]
+ [0.05766063 0.00988468 0.89456343 0.00658979 0.01317957 0.01153213
+  0.00164745 0.         0.         0.00494234]
+ [0.11034483 0.         0.02068966 0.86206897 0.         0.
+  0.         0.         0.         0.00689655]
+ [0.12162162 0.         0.14864865 0.01351351 0.7027027  0.
+  0.         0.         0.         0.01351351]
+ [0.04422604 0.00737101 0.03194103 0.002457   0.00982801 0.9041769
+  0.         0.         0.         0.        ]
+ [0.02173913 0.         0.         0.         0.         0.02173913
+  0.95652174 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.
+  0.         0.86666667 0.         0.        ]
+ [0.15789474 0.         0.73684211 0.         0.         0.
+  0.         0.         0.         0.10526316]
+ [0.1754386  0.01754386 0.03508772 0.02631579 0.01754386 0.00877193
+  0.         0.         0.         0.71929825]]
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-22 07:06:43,092 INFO] 12500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0026, device='cuda:0'), 'train/unsup_loss': tensor(0.2469, device='cuda:0'), 'train/total_loss': tensor(0.2495, device='cuda:0'), 'train/mask_ratio': tensor(0.0982, device='cuda:0'), 'lr': 0.028246044122512883, 'train/prefecth_time': 0.09289113616943359, 'train/run_time': 0.2022696990966797, 'eval/loss': tensor(0.4484, device='cuda:0'), 'eval/top-1-acc': 0.8870442708333334, 'eval/top-5-acc': 0.994140625, 'eval/precision': 0.7904144319850402, 'eval/recall': 0.7728992229950872, 'eval/F1': 0.780700212155704, 'eval/AUC': 0.9795014261349339}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 07:18:57,573 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 07:19:11,996 INFO] confusion matrix:
+[[9.17134831e-01 1.40449438e-03 5.05617978e-02 3.51123596e-03
+  4.91573034e-03 1.33426966e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 8.42696629e-03]
+ [1.71428571e-02 9.02857143e-01 1.71428571e-02 0.00000000e+00
+  0.00000000e+00 6.28571429e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.60131796e-02 6.58978583e-03 8.76441516e-01 9.88467875e-03
+  1.15321252e-02 1.81219110e-02 1.15321252e-02 0.00000000e+00
+  0.00000000e+00 9.88467875e-03]
+ [1.10344828e-01 0.00000000e+00 1.37931034e-02 8.75862069e-01
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.21621622e-01 0.00000000e+00 1.62162162e-01 2.70270270e-02
+  6.75675676e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [3.68550369e-02 7.37100737e-03 1.22850123e-02 4.91400491e-03
+  7.37100737e-03 9.28746929e-01 2.45700246e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.26086957e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.08695652e-02 9.56521739e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 1.33333333e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 8.00000000e-01
+  0.00000000e+00 6.66666667e-02]
+ [2.63157895e-01 0.00000000e+00 6.31578947e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 5.26315789e-02]
+ [1.75438596e-01 1.75438596e-02 4.38596491e-02 1.75438596e-02
+  1.75438596e-02 2.63157895e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.01754386e-01]]
+[2024-05-22 07:19:12,125 INFO] 15000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0070, device='cuda:0'), 'train/unsup_loss': tensor(0.2786, device='cuda:0'), 'train/total_loss': tensor(0.2855, device='cuda:0'), 'train/mask_ratio': tensor(0.1205, device='cuda:0'), 'lr': 0.027485308218362096, 'train/prefecth_time': 0.09276825714111328, 'train/run_time': 0.19734016418457032, 'eval/loss': tensor(0.4694, device='cuda:0'), 'eval/top-1-acc': 0.8893229166666666, 'eval/top-5-acc': 0.9947916666666666, 'eval/precision': 0.888479698550856, 'eval/recall': 0.7687625867399396, 'eval/F1': 0.7843113967737037, 'eval/AUC': 0.9785087803300401}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-22 07:31:43,684 INFO] confusion matrix:
+[[8.69382022e-01 1.40449438e-03 9.12921348e-02 7.02247191e-04
+  4.21348315e-03 2.10674157e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 1.12359551e-02]
+ [1.71428571e-02 9.02857143e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 5.14285714e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.78912685e-02 1.48270181e-02 8.92915980e-01 8.23723229e-03
+  8.23723229e-03 1.97693575e-02 8.23723229e-03 0.00000000e+00
+  0.00000000e+00 9.88467875e-03]
+ [1.58620690e-01 7.58620690e-02 1.37931034e-02 7.24137931e-01
+  0.00000000e+00 2.75862069e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.08108108e-01 0.00000000e+00 2.16216216e-01 2.70270270e-02
+  6.21621622e-01 1.35135135e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [3.43980344e-02 1.22850123e-02 2.70270270e-02 1.47420147e-02
+  7.37100737e-03 8.99262899e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.26086957e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.45652174e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [1.05263158e-01 0.00000000e+00 7.89473684e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.05263158e-01]
+ [2.28070175e-01 1.75438596e-02 6.14035088e-02 0.00000000e+00
+  2.63157895e-02 4.38596491e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.22807018e-01]]
+[2024-05-22 07:31:43,805 INFO] 17500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0444, device='cuda:0'), 'train/unsup_loss': tensor(0.1609, device='cuda:0'), 'train/total_loss': tensor(0.2054, device='cuda:0'), 'train/mask_ratio': tensor(0.1295, device='cuda:0'), 'lr': 0.02659481688125123, 'train/prefecth_time': 0.09596825408935547, 'train/run_time': 0.19954380798339844, 'eval/loss': tensor(0.6313, device='cuda:0'), 'eval/top-1-acc': 0.8541666666666666, 'eval/top-5-acc': 0.9928385416666666, 'eval/precision': 0.7610904323414871, 'eval/recall': 0.7211970122268936, 'eval/F1': 0.7365995880633418, 'eval/AUC': 0.9686204781426352}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 07:44:03,140 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 07:44:17,434 INFO] confusion matrix:
+[[9.26264045e-01 1.40449438e-03 4.28370787e-02 2.80898876e-03
+  5.61797753e-03 1.05337079e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 9.83146067e-03]
+ [1.71428571e-02 8.97142857e-01 1.71428571e-02 0.00000000e+00
+  0.00000000e+00 6.85714286e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.76606260e-02 3.29489292e-03 8.99505766e-01 1.15321252e-02
+  9.88467875e-03 9.88467875e-03 1.64744646e-03 0.00000000e+00
+  0.00000000e+00 6.58978583e-03]
+ [7.58620690e-02 1.37931034e-02 1.37931034e-02 8.75862069e-01
+  0.00000000e+00 6.89655172e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.37931034e-02]
+ [1.21621622e-01 0.00000000e+00 1.48648649e-01 2.70270270e-02
+  6.75675676e-01 1.35135135e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [4.66830467e-02 9.82800983e-03 1.47420147e-02 2.45700246e-03
+  7.37100737e-03 9.18918919e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.26086957e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.45652174e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [5.78947368e-01 0.00000000e+00 2.63157895e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.05263158e-01 5.26315789e-02]
+ [1.57894737e-01 1.75438596e-02 6.14035088e-02 0.00000000e+00
+  2.63157895e-02 8.77192982e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.28070175e-01]]
+[2024-05-22 07:44:17,556 INFO] 20000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0015, device='cuda:0'), 'train/unsup_loss': tensor(0.1358, device='cuda:0'), 'train/total_loss': tensor(0.1373, device='cuda:0'), 'train/mask_ratio': tensor(0.0536, device='cuda:0'), 'lr': 0.025578774033074705, 'train/prefecth_time': 0.09546854400634766, 'train/run_time': 0.1983426513671875, 'eval/loss': tensor(0.4327, device='cuda:0'), 'eval/top-1-acc': 0.8971354166666666, 'eval/top-5-acc': 0.9947916666666666, 'eval/precision': 0.897193937318827, 'eval/recall': 0.7705688172289102, 'eval/F1': 0.7953624071206316, 'eval/AUC': 0.980529300038843}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 07:56:47,563 INFO] confusion matrix:
+[[0.93188202 0.00140449 0.04494382 0.00351124 0.00491573 0.00632022
+  0.         0.         0.         0.00702247]
+ [0.02285714 0.90285714 0.01714286 0.00571429 0.         0.05142857
+  0.         0.         0.         0.        ]
+ [0.05271829 0.00494234 0.89950577 0.00658979 0.01317957 0.01153213
+  0.00494234 0.         0.         0.00658979]
+ [0.09655172 0.02758621 0.0137931  0.84827586 0.         0.00689655
+  0.         0.         0.         0.00689655]
+ [0.12162162 0.         0.13513514 0.04054054 0.67567568 0.01351351
+  0.         0.         0.         0.01351351]
+ [0.04176904 0.00982801 0.02211302 0.         0.00737101 0.91646192
+  0.002457   0.         0.         0.        ]
+ [0.0326087  0.         0.         0.         0.         0.02173913
+  0.94565217 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.
+  0.         0.73333333 0.         0.13333333]
+ [0.47368421 0.         0.31578947 0.         0.         0.
+  0.         0.         0.15789474 0.05263158]
+ [0.16666667 0.01754386 0.05263158 0.00877193 0.02631579 0.
+  0.         0.         0.         0.72807018]]
+[2024-05-22 07:56:47,711 INFO] 22500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0007, device='cuda:0'), 'train/unsup_loss': tensor(0.0855, device='cuda:0'), 'train/total_loss': tensor(0.0862, device='cuda:0'), 'train/mask_ratio': tensor(0.1116, device='cuda:0'), 'lr': 0.024441976312044606, 'train/prefecth_time': 0.09611161804199218, 'train/run_time': 0.20022067260742188, 'eval/loss': tensor(0.4386, device='cuda:0'), 'eval/top-1-acc': 0.8987630208333334, 'eval/top-5-acc': 0.9957682291666666, 'eval/precision': 0.8980936646667035, 'eval/recall': 0.7739608805125292, 'eval/F1': 0.8029127901558464, 'eval/AUC': 0.9805526209781583}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 08:09:04,142 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 08:09:18,624 INFO] confusion matrix:
+[[9.38904494e-01 7.02247191e-04 3.44101124e-02 2.80898876e-03
+  5.61797753e-03 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 8.42696629e-03]
+ [2.28571429e-02 8.68571429e-01 1.14285714e-02 5.71428571e-03
+  0.00000000e+00 9.14285714e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.93080725e-02 6.58978583e-03 8.87973641e-01 1.15321252e-02
+  9.88467875e-03 1.48270181e-02 1.64744646e-03 0.00000000e+00
+  0.00000000e+00 8.23723229e-03]
+ [8.96551724e-02 3.44827586e-02 1.37931034e-02 8.48275862e-01
+  0.00000000e+00 1.37931034e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.35135135e-01 0.00000000e+00 1.48648649e-01 2.70270270e-02
+  6.62162162e-01 1.35135135e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [4.42260442e-02 1.22850123e-02 1.22850123e-02 0.00000000e+00
+  9.82800983e-03 9.18918919e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [3.26086957e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.45652174e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 1.33333333e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 6.66666667e-01
+  0.00000000e+00 2.00000000e-01]
+ [3.15789474e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.57894737e-01 5.26315789e-02]
+ [1.84210526e-01 1.75438596e-02 3.50877193e-02 8.77192982e-03
+  1.75438596e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.36842105e-01]]
+[2024-05-22 08:09:18,736 INFO] 25000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.0668, device='cuda:0'), 'train/total_loss': tensor(0.0671, device='cuda:0'), 'train/mask_ratio': tensor(0.0625, device='cuda:0'), 'lr': 0.023189790428234124, 'train/prefecth_time': 0.09269657897949218, 'train/run_time': 0.19733094787597658, 'eval/loss': tensor(0.4431, device='cuda:0'), 'eval/top-1-acc': 0.8977864583333334, 'eval/top-5-acc': 0.9951171875, 'eval/precision': 0.8959934226761417, 'eval/recall': 0.7631862189645143, 'eval/F1': 0.7953116751286963, 'eval/AUC': 0.9787507032186473}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 08:21:51,741 INFO] confusion matrix:
+[[0.93258427 0.00140449 0.04353933 0.00140449 0.00561798 0.00912921
+  0.         0.         0.         0.00632022]
+ [0.02857143 0.85142857 0.01142857 0.01142857 0.         0.09142857
+  0.00571429 0.         0.         0.        ]
+ [0.06919275 0.00823723 0.86655684 0.01647446 0.00988468 0.01647446
+  0.00658979 0.         0.         0.00658979]
+ [0.11724138 0.04137931 0.02758621 0.8        0.         0.0137931
+  0.         0.         0.         0.        ]
+ [0.13513514 0.         0.14864865 0.02702703 0.66216216 0.01351351
+  0.         0.         0.         0.01351351]
+ [0.04914005 0.03194103 0.01719902 0.002457   0.00737101 0.88452088
+  0.004914   0.         0.         0.002457  ]
+ [0.02173913 0.         0.01086957 0.         0.         0.04347826
+  0.92391304 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.
+  0.         0.66666667 0.         0.2       ]
+ [0.31578947 0.         0.57894737 0.         0.         0.
+  0.         0.         0.05263158 0.05263158]
+ [0.19298246 0.01754386 0.05263158 0.         0.03508772 0.
+  0.         0.         0.         0.70175439]]
+[2024-05-22 08:21:51,900 INFO] 27500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0219, device='cuda:0'), 'train/unsup_loss': tensor(0.0835, device='cuda:0'), 'train/total_loss': tensor(0.1054, device='cuda:0'), 'train/mask_ratio': tensor(0.1071, device='cuda:0'), 'lr': 0.0218281278278679, 'train/prefecth_time': 0.09255628967285157, 'train/run_time': 0.19722341918945313, 'eval/loss': tensor(0.5240, device='cuda:0'), 'eval/top-1-acc': 0.8802083333333334, 'eval/top-5-acc': 0.9951171875, 'eval/precision': 0.8779560751657416, 'eval/recall': 0.7342218399734548, 'eval/F1': 0.7594951147228917, 'eval/AUC': 0.9674823820268839}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 08:34:07,498 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 08:34:22,275 INFO] confusion matrix:
+[[0.90449438 0.00280899 0.06811798 0.         0.00280899 0.01685393
+  0.         0.         0.         0.00491573]
+ [0.02285714 0.8        0.02285714 0.02857143 0.         0.12
+  0.00571429 0.         0.         0.        ]
+ [0.05601318 0.00329489 0.88467875 0.01647446 0.00658979 0.01976936
+  0.00329489 0.         0.         0.00988468]
+ [0.16551724 0.04137931 0.02068966 0.74482759 0.         0.02758621
+  0.         0.         0.         0.        ]
+ [0.13513514 0.         0.17567568 0.01351351 0.63513514 0.01351351
+  0.         0.         0.         0.02702703]
+ [0.04668305 0.01719902 0.01965602 0.         0.00737101 0.9041769
+  0.002457   0.         0.         0.002457  ]
+ [0.01086957 0.         0.         0.         0.         0.0326087
+  0.95652174 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.06666667
+  0.         0.6        0.         0.2       ]
+ [0.21052632 0.         0.68421053 0.         0.         0.
+  0.         0.         0.05263158 0.05263158]
+ [0.25438596 0.01754386 0.05263158 0.         0.         0.04385965
+  0.         0.         0.         0.63157895]]
+[2024-05-22 08:34:22,397 INFO] 30000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0036, device='cuda:0'), 'train/unsup_loss': tensor(0.1140, device='cuda:0'), 'train/total_loss': tensor(0.1176, device='cuda:0'), 'train/mask_ratio': tensor(0.0625, device='cuda:0'), 'lr': 0.020363416785966613, 'train/prefecth_time': 0.0983193588256836, 'train/run_time': 0.1996564483642578, 'eval/loss': tensor(0.6254, device='cuda:0'), 'eval/top-1-acc': 0.865234375, 'eval/top-5-acc': 0.99609375, 'eval/precision': 0.8826049942840148, 'eval/recall': 0.7114045020928323, 'eval/F1': 0.7464515297306762, 'eval/AUC': 0.9635331444127035}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 08:46:49,116 INFO] confusion matrix:
+[[0.94382022 0.00210674 0.03441011 0.00210674 0.00421348 0.00772472
+  0.         0.         0.         0.00561798]
+ [0.02857143 0.81714286 0.02857143 0.02857143 0.         0.09142857
+  0.00571429 0.         0.         0.        ]
+ [0.07742998 0.00164745 0.87479407 0.01317957 0.00988468 0.00823723
+  0.00658979 0.         0.         0.00823723]
+ [0.08275862 0.04827586 0.00689655 0.84827586 0.         0.00689655
+  0.         0.         0.         0.00689655]
+ [0.17567568 0.         0.08108108 0.         0.71621622 0.
+  0.         0.         0.         0.02702703]
+ [0.05651106 0.01719902 0.01474201 0.002457   0.         0.8992629
+  0.00737101 0.         0.         0.002457  ]
+ [0.04347826 0.         0.         0.         0.         0.01086957
+  0.94565217 0.         0.         0.        ]
+ [0.         0.         0.06666667 0.         0.         0.06666667
+  0.         0.66666667 0.         0.2       ]
+ [0.31578947 0.         0.42105263 0.         0.         0.
+  0.         0.         0.26315789 0.        ]
+ [0.18421053 0.01754386 0.04385965 0.         0.00877193 0.
+  0.         0.         0.         0.74561404]]
+[2024-05-22 08:46:49,284 INFO] 32500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0426, device='cuda:0'), 'train/unsup_loss': tensor(0.1841, device='cuda:0'), 'train/total_loss': tensor(0.2267, device='cuda:0'), 'train/mask_ratio': tensor(0.1161, device='cuda:0'), 'lr': 0.01880257205909379, 'train/prefecth_time': 0.09363660430908204, 'train/run_time': 0.19765965270996094, 'eval/loss': tensor(0.4973, device='cuda:0'), 'eval/top-1-acc': 0.8942057291666666, 'eval/top-5-acc': 0.9970703125, 'eval/precision': 0.8975767332296959, 'eval/recall': 0.7720602899007062, 'eval/F1': 0.8094221037901729, 'eval/AUC': 0.9769719810753233}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 08:59:04,171 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 08:59:18,567 INFO] confusion matrix:
+[[0.9255618  0.00280899 0.05196629 0.         0.00210674 0.01264045
+  0.         0.         0.         0.00491573]
+ [0.04       0.77142857 0.02857143 0.02285714 0.         0.12571429
+  0.01142857 0.         0.         0.        ]
+ [0.08072488 0.00164745 0.86326194 0.01647446 0.00988468 0.01647446
+  0.00658979 0.         0.         0.00494234]
+ [0.15172414 0.04137931 0.         0.7862069  0.         0.02068966
+  0.         0.         0.         0.        ]
+ [0.14864865 0.         0.12162162 0.         0.67567568 0.
+  0.         0.         0.         0.05405405]
+ [0.05159705 0.01228501 0.01719902 0.         0.00737101 0.90909091
+  0.002457   0.         0.         0.        ]
+ [0.0326087  0.         0.01086957 0.         0.         0.0326087
+  0.92391304 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.
+  0.         0.66666667 0.         0.2       ]
+ [0.26315789 0.         0.68421053 0.         0.         0.
+  0.         0.         0.05263158 0.        ]
+ [0.26315789 0.01754386 0.05263158 0.         0.00877193 0.01754386
+  0.         0.         0.         0.64035088]]
+[2024-05-22 08:59:18,679 INFO] 35000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0453, device='cuda:0'), 'train/unsup_loss': tensor(0.1026, device='cuda:0'), 'train/total_loss': tensor(0.1479, device='cuda:0'), 'train/mask_ratio': tensor(0.0848, device='cuda:0'), 'lr': 0.017152962241471108, 'train/prefecth_time': 0.09340313720703125, 'train/run_time': 0.19908915710449218, 'eval/loss': tensor(0.5932, device='cuda:0'), 'eval/top-1-acc': 0.8723958333333334, 'eval/top-5-acc': 0.9957682291666666, 'eval/precision': 0.8882656590096852, 'eval/recall': 0.7214787960771789, 'eval/F1': 0.7565943753456854, 'eval/AUC': 0.9708678804117008}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:11:46,904 INFO] confusion matrix:
+[[0.93890449 0.00210674 0.0386236  0.00140449 0.00210674 0.01123596
+  0.         0.         0.         0.00561798]
+ [0.06285714 0.78857143 0.03428571 0.02285714 0.         0.08571429
+  0.00571429 0.         0.         0.        ]
+ [0.07578254 0.         0.86820428 0.01153213 0.00658979 0.01812191
+  0.00658979 0.         0.         0.01317957]
+ [0.11034483 0.04827586 0.00689655 0.80689655 0.         0.02068966
+  0.         0.         0.         0.00689655]
+ [0.17567568 0.         0.10810811 0.         0.66216216 0.
+  0.         0.         0.         0.05405405]
+ [0.04914005 0.01719902 0.01719902 0.002457   0.002457   0.90909091
+  0.002457   0.         0.         0.        ]
+ [0.0326087  0.         0.         0.         0.         0.02173913
+  0.94565217 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.06666667
+  0.         0.66666667 0.         0.13333333]
+ [0.36842105 0.         0.42105263 0.         0.         0.
+  0.         0.         0.21052632 0.        ]
+ [0.21929825 0.01754386 0.05263158 0.         0.00877193 0.00877193
+  0.         0.         0.         0.69298246]]
+[2024-05-22 09:11:47,070 INFO] 37500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0010, device='cuda:0'), 'train/unsup_loss': tensor(0.0421, device='cuda:0'), 'train/total_loss': tensor(0.0432, device='cuda:0'), 'train/mask_ratio': tensor(0.0670, device='cuda:0'), 'lr': 0.015422374978570843, 'train/prefecth_time': 0.09356082916259766, 'train/run_time': 0.1972991943359375, 'eval/loss': tensor(0.5677, device='cuda:0'), 'eval/top-1-acc': 0.884765625, 'eval/top-5-acc': 0.9964192708333334, 'eval/precision': 0.8964587628317735, 'eval/recall': 0.7489657441800985, 'eval/F1': 0.7917746715917283, 'eval/AUC': 0.9724652865082046}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:24:03,002 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 09:24:17,433 INFO] confusion matrix:
+[[0.93609551 0.00280899 0.04494382 0.         0.00140449 0.01053371
+  0.         0.         0.         0.00421348]
+ [0.05142857 0.72       0.05142857 0.02285714 0.         0.14285714
+  0.01142857 0.         0.         0.        ]
+ [0.07248764 0.         0.86326194 0.01153213 0.00988468 0.02635914
+  0.00658979 0.         0.         0.00988468]
+ [0.13103448 0.03448276 0.02068966 0.79310345 0.         0.02068966
+  0.         0.         0.         0.        ]
+ [0.17567568 0.         0.10810811 0.         0.66216216 0.
+  0.         0.         0.         0.05405405]
+ [0.05651106 0.01228501 0.01719902 0.00982801 0.         0.9017199
+  0.002457   0.         0.         0.        ]
+ [0.04347826 0.01086957 0.         0.         0.         0.02173913
+  0.92391304 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.06666667
+  0.         0.66666667 0.         0.13333333]
+ [0.26315789 0.         0.63157895 0.         0.         0.
+  0.         0.         0.10526316 0.        ]
+ [0.22807018 0.01754386 0.07894737 0.         0.00877193 0.00877193
+  0.         0.00877193 0.         0.64912281]]
+[2024-05-22 09:24:17,570 INFO] 40000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0004, device='cuda:0'), 'train/unsup_loss': tensor(0.0577, device='cuda:0'), 'train/total_loss': tensor(0.0580, device='cuda:0'), 'train/mask_ratio': tensor(0.0357, device='cuda:0'), 'lr': 0.013618980202408633, 'train/prefecth_time': 0.09660928344726563, 'train/run_time': 0.20081663513183592, 'eval/loss': tensor(0.6196, device='cuda:0'), 'eval/top-1-acc': 0.8740234375, 'eval/top-5-acc': 0.9951171875, 'eval/precision': 0.8825835148275687, 'eval/recall': 0.7221308636819932, 'eval/F1': 0.7611326184790823, 'eval/AUC': 0.9711322394992185}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:29:25,885 INFO] confusion matrix:
+[[0.94171348 0.00210674 0.04002809 0.         0.00140449 0.01123596
+  0.         0.         0.         0.00351124]
+ [0.04571429 0.72571429 0.05142857 0.02285714 0.00571429 0.14285714
+  0.00571429 0.         0.         0.        ]
+ [0.07742998 0.         0.86985173 0.01317957 0.00988468 0.01317957
+  0.00658979 0.         0.         0.00988468]
+ [0.14482759 0.02758621 0.02068966 0.77931034 0.         0.02758621
+  0.         0.         0.         0.        ]
+ [0.17567568 0.         0.12162162 0.         0.63513514 0.
+  0.         0.         0.         0.06756757]
+ [0.06142506 0.01228501 0.01474201 0.004914   0.         0.9041769
+  0.002457   0.         0.         0.        ]
+ [0.05434783 0.01086957 0.         0.         0.         0.02173913
+  0.91304348 0.         0.         0.        ]
+ [0.         0.         0.13333333 0.         0.         0.
+  0.         0.73333333 0.         0.13333333]
+ [0.31578947 0.         0.57894737 0.         0.         0.
+  0.         0.         0.10526316 0.        ]
+ [0.21929825 0.01754386 0.0877193  0.00877193 0.00877193 0.02631579
+  0.         0.00877193 0.         0.62280702]]
+[2024-05-22 09:29:26,016 INFO] 41000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0001, device='cuda:0'), 'train/unsup_loss': tensor(0.0415, device='cuda:0'), 'train/total_loss': tensor(0.0417, device='cuda:0'), 'train/mask_ratio': tensor(0.0134, device='cuda:0'), 'lr': 0.012879132605877914, 'train/prefecth_time': 0.08939520263671875, 'train/run_time': 0.20195225524902344, 'eval/loss': tensor(0.6961, device='cuda:0'), 'eval/top-1-acc': 0.8763020833333334, 'eval/top-5-acc': 0.9951171875, 'eval/precision': 0.8844235116200594, 'eval/recall': 0.723034886985156, 'eval/F1': 0.7628396804827627, 'eval/AUC': 0.9640309933357508}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:34:35,315 INFO] confusion matrix:
+[[9.37500000e-01 2.80898876e-03 4.07303371e-02 0.00000000e+00
+  7.02247191e-04 1.47471910e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.51123596e-03]
+ [4.57142857e-02 7.42857143e-01 4.57142857e-02 2.28571429e-02
+  5.71428571e-03 1.31428571e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.07248764e-02 0.00000000e+00 8.76441516e-01 1.15321252e-02
+  6.58978583e-03 1.31795717e-02 6.58978583e-03 0.00000000e+00
+  0.00000000e+00 4.94233937e-03]
+ [1.51724138e-01 3.44827586e-02 2.06896552e-02 7.72413793e-01
+  0.00000000e+00 2.06896552e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.89189189e-01 0.00000000e+00 1.08108108e-01 0.00000000e+00
+  6.35135135e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.75675676e-02]
+ [5.40540541e-02 1.47420147e-02 2.45700246e-02 2.45700246e-03
+  0.00000000e+00 8.99262899e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.34782609e-02 1.08695652e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.23913043e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 8.00000000e-01
+  0.00000000e+00 1.33333333e-01]
+ [4.21052632e-01 0.00000000e+00 5.26315789e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 0.00000000e+00]
+ [2.54385965e-01 1.75438596e-02 7.89473684e-02 0.00000000e+00
+  8.77192982e-03 8.77192982e-03 0.00000000e+00 8.77192982e-03
+  0.00000000e+00 6.22807018e-01]]
+[2024-05-22 09:34:35,463 INFO] 42000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0003, device='cuda:0'), 'train/unsup_loss': tensor(0.0213, device='cuda:0'), 'train/total_loss': tensor(0.0216, device='cuda:0'), 'train/mask_ratio': tensor(0.0804, device='cuda:0'), 'lr': 0.01212955361395665, 'train/prefecth_time': 0.09736192321777344, 'train/run_time': 0.19998104858398438, 'eval/loss': tensor(0.6998, device='cuda:0'), 'eval/top-1-acc': 0.8759765625, 'eval/top-5-acc': 0.9957682291666666, 'eval/precision': 0.8915676558394472, 'eval/recall': 0.7262962125978856, 'eval/F1': 0.7613849198457664, 'eval/AUC': 0.9648836611362479}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:39:44,513 INFO] confusion matrix:
+[[9.43820225e-01 2.80898876e-03 3.51123596e-02 0.00000000e+00
+  7.02247191e-04 1.40449438e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.51123596e-03]
+ [4.57142857e-02 7.48571429e-01 4.00000000e-02 2.28571429e-02
+  5.71428571e-03 1.31428571e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.40197694e-02 0.00000000e+00 8.63261944e-01 1.31795717e-02
+  9.88467875e-03 1.97693575e-02 4.94233937e-03 0.00000000e+00
+  0.00000000e+00 4.94233937e-03]
+ [1.31034483e-01 4.13793103e-02 6.89655172e-03 8.00000000e-01
+  0.00000000e+00 2.06896552e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.75675676e-01 0.00000000e+00 9.45945946e-02 0.00000000e+00
+  6.75675676e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.40540541e-02]
+ [4.91400491e-02 1.47420147e-02 1.96560197e-02 4.91400491e-03
+  0.00000000e+00 9.06633907e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.34782609e-02 1.08695652e-02 1.08695652e-02 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.13043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 1.33333333e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [3.15789474e-01 0.00000000e+00 5.26315789e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.57894737e-01 0.00000000e+00]
+ [2.54385965e-01 1.75438596e-02 7.01754386e-02 0.00000000e+00
+  8.77192982e-03 8.77192982e-03 0.00000000e+00 8.77192982e-03
+  0.00000000e+00 6.31578947e-01]]
+[2024-05-22 09:39:44,674 INFO] 43000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.0401, device='cuda:0'), 'train/total_loss': tensor(0.0403, device='cuda:0'), 'train/mask_ratio': tensor(0.0357, device='cuda:0'), 'lr': 0.01137080960403764, 'train/prefecth_time': 0.09310514831542968, 'train/run_time': 0.19674111938476563, 'eval/loss': tensor(0.6728, device='cuda:0'), 'eval/top-1-acc': 0.8802083333333334, 'eval/top-5-acc': 0.9970703125, 'eval/precision': 0.8905942323672719, 'eval/recall': 0.7373813675391662, 'eval/F1': 0.7790698443496945, 'eval/AUC': 0.9694692827854368}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:44:54,119 INFO] confusion matrix:
+[[9.45224719e-01 3.51123596e-03 3.65168539e-02 0.00000000e+00
+  7.02247191e-04 1.12359551e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.80898876e-03]
+ [5.14285714e-02 7.31428571e-01 5.14285714e-02 2.28571429e-02
+  5.71428571e-03 1.31428571e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.40197694e-02 3.29489292e-03 8.66556837e-01 9.88467875e-03
+  9.88467875e-03 1.64744646e-02 4.94233937e-03 0.00000000e+00
+  0.00000000e+00 4.94233937e-03]
+ [1.24137931e-01 4.13793103e-02 1.37931034e-02 7.93103448e-01
+  0.00000000e+00 2.75862069e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.75675676e-01 0.00000000e+00 9.45945946e-02 0.00000000e+00
+  6.75675676e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.40540541e-02]
+ [5.15970516e-02 1.22850123e-02 2.21130221e-02 4.91400491e-03
+  0.00000000e+00 9.04176904e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.26086957e-02 1.08695652e-02 1.08695652e-02 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.23913043e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 8.00000000e-01
+  0.00000000e+00 1.33333333e-01]
+ [3.15789474e-01 0.00000000e+00 5.26315789e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.57894737e-01 0.00000000e+00]
+ [2.45614035e-01 1.75438596e-02 7.89473684e-02 0.00000000e+00
+  1.75438596e-02 8.77192982e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.31578947e-01]]
+[2024-05-22 09:44:54,245 INFO] 44000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0001, device='cuda:0'), 'train/unsup_loss': tensor(0.0551, device='cuda:0'), 'train/total_loss': tensor(0.0552, device='cuda:0'), 'train/mask_ratio': tensor(0.0179, device='cuda:0'), 'lr': 0.010603473878546345, 'train/prefecth_time': 0.09627033233642578, 'train/run_time': 0.19892428588867186, 'eval/loss': tensor(0.6713, device='cuda:0'), 'eval/top-1-acc': 0.8805338541666666, 'eval/top-5-acc': 0.9967447916666666, 'eval/precision': 0.8987544872153601, 'eval/recall': 0.7429552883249725, 'eval/F1': 0.7857293463423545, 'eval/AUC': 0.9719732930259656}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:49:47,983 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+[2024-05-22 09:50:02,352 INFO] confusion matrix:
+[[9.48033708e-01 4.21348315e-03 3.30056180e-02 7.02247191e-04
+  7.02247191e-04 1.12359551e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10674157e-03]
+ [5.71428571e-02 7.20000000e-01 6.28571429e-02 2.28571429e-02
+  5.71428571e-03 1.25714286e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.40197694e-02 1.64744646e-03 8.56672158e-01 9.88467875e-03
+  9.88467875e-03 2.14168040e-02 9.88467875e-03 0.00000000e+00
+  0.00000000e+00 6.58978583e-03]
+ [1.24137931e-01 3.44827586e-02 1.37931034e-02 8.00000000e-01
+  0.00000000e+00 2.75862069e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.75675676e-01 0.00000000e+00 8.10810811e-02 0.00000000e+00
+  6.89189189e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.40540541e-02]
+ [5.89680590e-02 1.47420147e-02 2.21130221e-02 2.45700246e-03
+  0.00000000e+00 8.96805897e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.34782609e-02 1.08695652e-02 1.08695652e-02 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.13043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 8.00000000e-01
+  0.00000000e+00 1.33333333e-01]
+ [3.15789474e-01 0.00000000e+00 5.26315789e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.57894737e-01 0.00000000e+00]
+ [2.45614035e-01 1.75438596e-02 7.89473684e-02 0.00000000e+00
+  1.75438596e-02 8.77192982e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.31578947e-01]]
+[2024-05-22 09:50:02,495 INFO] 45000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0009, device='cuda:0'), 'train/unsup_loss': tensor(0.0472, device='cuda:0'), 'train/total_loss': tensor(0.0481, device='cuda:0'), 'train/mask_ratio': tensor(0.0223, device='cuda:0'), 'lr': 0.009828126231756995, 'train/prefecth_time': 0.09252349090576172, 'train/run_time': 0.2012692413330078, 'eval/loss': tensor(0.6839, device='cuda:0'), 'eval/top-1-acc': 0.8785807291666666, 'eval/top-5-acc': 0.9954427083333334, 'eval/precision': 0.8954389448785441, 'eval/recall': 0.7413218114486511, 'eval/F1': 0.7833340628700916, 'eval/AUC': 0.9709435361157629}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 09:55:11,516 INFO] confusion matrix:
+[[0.92907303 0.00210674 0.04634831 0.         0.00210674 0.01755618
+  0.         0.         0.         0.00280899]
+ [0.05714286 0.64571429 0.04571429 0.02285714 0.         0.2
+  0.02857143 0.         0.         0.        ]
+ [0.07578254 0.00164745 0.82207578 0.01153213 0.01153213 0.04448105
+  0.01812191 0.         0.         0.01482702]
+ [0.17241379 0.02758621 0.0137931  0.74482759 0.         0.04137931
+  0.         0.         0.         0.        ]
+ [0.18918919 0.         0.09459459 0.         0.64864865 0.
+  0.         0.         0.         0.06756757]
+ [0.05896806 0.004914   0.02457002 0.00982801 0.002457   0.87469287
+  0.02211302 0.         0.         0.002457  ]
+ [0.04347826 0.01086957 0.         0.         0.         0.01086957
+  0.93478261 0.         0.         0.        ]
+ [0.         0.         0.06666667 0.         0.         0.06666667
+  0.         0.66666667 0.         0.2       ]
+ [0.36842105 0.         0.57894737 0.         0.         0.
+  0.         0.         0.05263158 0.        ]
+ [0.26315789 0.01754386 0.07017544 0.         0.00877193 0.03508772
+  0.         0.         0.         0.60526316]]
+[2024-05-22 09:55:11,630 INFO] 46000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.0213, device='cuda:0'), 'train/total_loss': tensor(0.0216, device='cuda:0'), 'train/mask_ratio': tensor(0.0491, device='cuda:0'), 'lr': 0.009045352511703542, 'train/prefecth_time': 0.09659801483154297, 'train/run_time': 0.19972198486328124, 'eval/loss': tensor(0.8051, device='cuda:0'), 'eval/top-1-acc': 0.8505859375, 'eval/top-5-acc': 0.994140625, 'eval/precision': 0.8597778356520186, 'eval/recall': 0.6924376223712062, 'eval/F1': 0.7248586649358877, 'eval/AUC': 0.9469659564327289}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 10:00:21,125 INFO] confusion matrix:
+[[9.45224719e-01 2.10674157e-03 3.58146067e-02 0.00000000e+00
+  7.02247191e-04 1.26404494e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.51123596e-03]
+ [5.71428571e-02 7.14285714e-01 5.14285714e-02 2.28571429e-02
+  0.00000000e+00 1.48571429e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.23723229e-02 3.29489292e-03 8.41845140e-01 6.58978583e-03
+  1.48270181e-02 2.63591433e-02 1.15321252e-02 0.00000000e+00
+  0.00000000e+00 1.31795717e-02]
+ [1.44827586e-01 3.44827586e-02 2.06896552e-02 7.72413793e-01
+  0.00000000e+00 2.75862069e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.75675676e-01 0.00000000e+00 1.21621622e-01 0.00000000e+00
+  6.35135135e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.75675676e-02]
+ [5.40540541e-02 1.47420147e-02 2.21130221e-02 2.45700246e-03
+  0.00000000e+00 8.96805897e-01 7.37100737e-03 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [5.43478261e-02 1.08695652e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.13043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [4.21052632e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.05263158e-01 0.00000000e+00]
+ [2.36842105e-01 1.75438596e-02 7.89473684e-02 0.00000000e+00
+  1.75438596e-02 8.77192982e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.40350877e-01]]
+[2024-05-22 10:00:21,290 INFO] 47000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.0248, device='cuda:0'), 'train/total_loss': tensor(0.0250, device='cuda:0'), 'train/mask_ratio': tensor(0.0357, device='cuda:0'), 'lr': 0.008255744177516358, 'train/prefecth_time': 0.09310208129882812, 'train/run_time': 0.19987149047851563, 'eval/loss': tensor(0.7039, device='cuda:0'), 'eval/top-1-acc': 0.87109375, 'eval/top-5-acc': 0.9957682291666666, 'eval/precision': 0.8820296907023639, 'eval/recall': 0.719770124514619, 'eval/F1': 0.7595352825376877, 'eval/AUC': 0.964710559140376}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 10:05:29,516 INFO] confusion matrix:
+[[9.50140449e-01 2.10674157e-03 3.01966292e-02 7.02247191e-04
+  1.40449438e-03 1.05337079e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 4.21348315e-03]
+ [5.71428571e-02 7.37142857e-01 5.14285714e-02 2.28571429e-02
+  5.71428571e-03 1.20000000e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.56672158e-02 3.29489292e-03 8.36902801e-01 9.88467875e-03
+  1.31795717e-02 2.96540362e-02 6.58978583e-03 0.00000000e+00
+  0.00000000e+00 1.48270181e-02]
+ [1.17241379e-01 3.44827586e-02 2.06896552e-02 8.00000000e-01
+  0.00000000e+00 2.75862069e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.89189189e-01 0.00000000e+00 5.40540541e-02 2.70270270e-02
+  6.75675676e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.40540541e-02]
+ [6.14250614e-02 1.47420147e-02 1.71990172e-02 7.37100737e-03
+  0.00000000e+00 8.94348894e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.43478261e-02 2.17391304e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.08695652e-02 9.13043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [3.15789474e-01 0.00000000e+00 5.26315789e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  1.57894737e-01 0.00000000e+00]
+ [2.28070175e-01 1.75438596e-02 7.01754386e-02 0.00000000e+00
+  8.77192982e-03 8.77192982e-03 0.00000000e+00 8.77192982e-03
+  0.00000000e+00 6.57894737e-01]]
+[2024-05-22 10:05:29,650 INFO] 48000 iteration, USE_EMA: True, {'train/sup_loss': tensor(6.0006e-05, device='cuda:0'), 'train/unsup_loss': tensor(0.0340, device='cuda:0'), 'train/total_loss': tensor(0.0341, device='cuda:0'), 'train/mask_ratio': tensor(0.0223, device='cuda:0'), 'lr': 0.007459897852519299, 'train/prefecth_time': 0.0962682876586914, 'train/run_time': 0.20002919006347655, 'eval/loss': tensor(0.7041, device='cuda:0'), 'eval/top-1-acc': 0.8766276041666666, 'eval/top-5-acc': 0.9964192708333334, 'eval/precision': 0.8766283790668176, 'eval/recall': 0.7356376962543021, 'eval/F1': 0.77262607038232, 'eval/AUC': 0.9692852481644737}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 10:10:39,749 INFO] confusion matrix:
+[[9.55056180e-01 2.10674157e-03 2.52808989e-02 7.02247191e-04
+  7.02247191e-04 1.05337079e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 4.91573034e-03]
+ [5.71428571e-02 7.31428571e-01 4.57142857e-02 2.85714286e-02
+  5.71428571e-03 1.20000000e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.39044481e-02 1.64744646e-03 8.33607908e-01 9.88467875e-03
+  1.64744646e-02 2.47116969e-02 4.94233937e-03 0.00000000e+00
+  0.00000000e+00 1.48270181e-02]
+ [1.03448276e-01 3.44827586e-02 2.75862069e-02 8.06896552e-01
+  0.00000000e+00 2.75862069e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.75675676e-01 0.00000000e+00 5.40540541e-02 2.70270270e-02
+  6.89189189e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.40540541e-02]
+ [6.14250614e-02 1.47420147e-02 1.71990172e-02 2.45700246e-03
+  0.00000000e+00 8.99262899e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.34782609e-02 3.26086957e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.17391304e-02 9.02173913e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [5.26315789e-01 0.00000000e+00 2.10526316e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  2.63157895e-01 0.00000000e+00]
+ [2.19298246e-01 1.75438596e-02 7.89473684e-02 0.00000000e+00
+  8.77192982e-03 8.77192982e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.66666667e-01]]
+[2024-05-22 10:10:39,906 INFO] 49000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0001, device='cuda:0'), 'train/unsup_loss': tensor(0.0181, device='cuda:0'), 'train/total_loss': tensor(0.0182, device='cuda:0'), 'train/mask_ratio': tensor(0.0179, device='cuda:0'), 'lr': 0.006658414873424681, 'train/prefecth_time': 0.09082777404785156, 'train/run_time': 0.1997823944091797, 'eval/loss': tensor(0.7046, device='cuda:0'), 'eval/top-1-acc': 0.8798828125, 'eval/top-5-acc': 0.9954427083333334, 'eval/precision': 0.8862779695581962, 'eval/recall': 0.7480773106903398, 'eval/F1': 0.7920036005441031, 'eval/AUC': 0.9700845767328299}, BEST_EVAL_ACC: 0.9075520833333334, at 7500 iters
+[2024-05-22 10:15:50,880 INFO] confusion matrix:
+[[9.55758427e-01 2.10674157e-03 2.52808989e-02 7.02247191e-04
+  7.02247191e-04 9.83146067e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.61797753e-03]
+ [5.14285714e-02 7.54285714e-01 4.57142857e-02 2.28571429e-02
+  5.71428571e-03 1.08571429e-01 5.71428571e-03 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [8.73146623e-02 0.00000000e+00 8.45140033e-01 6.58978583e-03
+  1.64744646e-02 2.47116969e-02 4.94233937e-03 0.00000000e+00
+  0.00000000e+00 1.48270181e-02]
+ [1.10344828e-01 3.44827586e-02 2.06896552e-02 8.13793103e-01
+  0.00000000e+00 2.06896552e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.48648649e-01 0.00000000e+00 5.40540541e-02 2.70270270e-02
+  7.16216216e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.40540541e-02]
+ [6.38820639e-02 1.47420147e-02 1.96560197e-02 4.91400491e-03
+  0.00000000e+00 8.91891892e-01 4.91400491e-03 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.43478261e-02 3.26086957e-02 1.08695652e-02 0.00000000e+00
+  0.00000000e+00 1.08695652e-02 8.91304348e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 7.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [5.26315789e-01 0.00000000e+00 2.10526316e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  2.63157895e-01 0.00000000e+00]
+ [2.28070175e-01 1.75438596e-02 8.77192982e-02 0.00000000e+00
+  8.77192982e-03 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.57894737e-01]]
+WARNING:root:GPU 1 training is FINISHED
+[2024-05-22 10:15:51,182 INFO] model saved: ./saved_models/seed3/fixmatch_25_75/latest_model.pth
+WARNING:root:GPU 0 training is FINISHED

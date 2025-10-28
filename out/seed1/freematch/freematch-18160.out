@@ -1,0 +1,16 @@
+first_stride in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: 1 -> 1
+depth in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: 28 -> 28
+widen_factor in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: 2 -> 2
+leaky_slope in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: 0.0 -> 0.1
+bn_momentum in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: 0.01 -> 0.0010000000000000009
+dropRate in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: 0.0 -> 0.0
+use_embed in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: False -> False
+is_remix in <models.nets.wrn.build_WideResNet object at 0x14c7f029fbb0> is overlapped by kwargs: False -> False
+first_stride in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: 1 -> 1
+depth in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: 28 -> 28
+widen_factor in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: 2 -> 2
+leaky_slope in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: 0.0 -> 0.1
+bn_momentum in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: 0.01 -> 0.0010000000000000009
+dropRate in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: 0.0 -> 0.0
+use_embed in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: False -> False
+is_remix in <models.nets.wrn.build_WideResNet object at 0x145c330075e0> is overlapped by kwargs: False -> False

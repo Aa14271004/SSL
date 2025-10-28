@@ -1,0 +1,949 @@
+/share/home/tj06072/ldy/semi-supervised learning/code/fixmatch.py:42: UserWarning: You have chosen to seed training. This will turn on the CUDNN deterministic setting, which can slow down your training considerably! You may see unexpected behavior when restarting from checkpoints.
+  warnings.warn('You have chosen to seed training. '
+/share/home/tj06072/ldy/semi-supervised learning/code/fixmatch.py:49: UserWarning: You have chosen a specific GPU. This will completely disable data parallelism.
+  warnings.warn('You have chosen a specific GPU. This will completely '
+[2024-05-24 14:33:35,931 WARNING] USE GPU: 1 for training
+[2024-05-24 14:33:35,933 WARNING] USE GPU: 0 for training
+[2024-05-24 14:33:36,078 INFO] Number of Trainable Params: 5927466
+[2024-05-24 14:33:37,030 INFO] model_arch: <models.fixmatch.fixmatch.FixMatch object at 0x1462b9547a00>
+[2024-05-24 14:33:37,030 INFO] Arguments: Namespace(save_dir='./saved_models/seed5', save_name='fixmatch_10_90', resume=False, load_path='None', overwrite=True, use_tensorboard=True, epoch=1, num_train_iter=50000, num_eval_iter=2500, num_labels=10, batch_size=32, uratio=7, eval_batch_size=1024, hard_label=True, T=0.5, p_cutoff=0.95, ema_m=0.999, ulb_loss_ratio=1.0, optim='SGD', lr=0.03, momentum=0.9, weight_decay=0.0005, amp=False, clip=0, net='WideResNet', net_from_name=False, depth=28, widen_factor=2, leaky_slope=0.1, dropout=0.0, data_dir='/share/home/tj06072/ldy/semi-supervised learning/process', dataset='none', train_sampler='RandomSampler', num_classes=10, num_workers=1, world_size=2, rank=0, dist_url='tcp://127.0.0.1:10010', dist_backend='nccl', seed=0, gpu=0, multiprocessing_distributed=True, c='config/seed5/fixmatch/fixmatch_10_90.yaml', n_labeled_train_percent=0.1, alg='fixmatch', data_seed=5, distributed=True, bn_momentum=0.0010000000000000009)
+reading data:   0%|          | 0/18 [00:00<?, ?it/s]/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/spectral/io/envi.py:175: UserWarning: Parameters with non-lowercase names encountered and converted to lowercase. To retain source file parameter name capitalization, set spectral.settings.envi_support_nonlowercase_params to True.
+  warnings.warn(msg)
+reading data:   6%|▌         | 1/18 [00:00<00:15,  1.09it/s]reading data:  11%|█         | 2/18 [00:01<00:13,  1.18it/s]reading data:  17%|█▋        | 3/18 [00:02<00:12,  1.20it/s]reading data:  22%|██▏       | 4/18 [00:03<00:11,  1.22it/s]reading data:  28%|██▊       | 5/18 [00:04<00:10,  1.21it/s]reading data:  33%|███▎      | 6/18 [00:05<00:10,  1.20it/s]reading data:  39%|███▉      | 7/18 [00:05<00:09,  1.18it/s]reading data:  44%|████▍     | 8/18 [00:06<00:08,  1.18it/s]reading data:  50%|█████     | 9/18 [00:07<00:07,  1.14it/s]reading data:  56%|█████▌    | 10/18 [00:08<00:06,  1.15it/s]reading data:  61%|██████    | 11/18 [00:09<00:06,  1.17it/s]reading data:  67%|██████▋   | 12/18 [00:10<00:05,  1.17it/s]reading data:  72%|███████▏  | 13/18 [00:11<00:04,  1.16it/s]reading data:  78%|███████▊  | 14/18 [00:11<00:03,  1.15it/s]reading data:  83%|████████▎ | 15/18 [00:12<00:02,  1.18it/s]reading data:  89%|████████▉ | 16/18 [00:13<00:01,  1.17it/s]reading data:  94%|█████████▍| 17/18 [00:14<00:00,  1.18it/s]reading data: 100%|██████████| 18/18 [00:25<00:00,  3.89s/it]reading data: 100%|██████████| 18/18 [00:25<00:00,  1.42s/it]
+  0%|          | 0/17 [00:00<?, ?it/s] 24%|██▎       | 4/17 [00:00<00:00, 38.45it/s] 53%|█████▎    | 9/17 [00:00<00:00, 44.04it/s] 82%|████████▏ | 14/17 [00:00<00:00, 45.66it/s]100%|██████████| 17/17 [00:00<00:00, 45.56it/s]
+[2024-05-24 14:34:16,232 INFO] [!] data loader keys: dict_keys(['train_lb', 'train_ulb', 'eval'])
+reading data:   0%|          | 0/18 [00:00<?, ?it/s]/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/spectral/io/envi.py:175: UserWarning: Parameters with non-lowercase names encountered and converted to lowercase. To retain source file parameter name capitalization, set spectral.settings.envi_support_nonlowercase_params to True.
+  warnings.warn(msg)
+reading data:   6%|▌         | 1/18 [00:01<00:17,  1.01s/it]reading data:  11%|█         | 2/18 [00:01<00:14,  1.11it/s]reading data:  17%|█▋        | 3/18 [00:02<00:13,  1.15it/s]reading data:  22%|██▏       | 4/18 [00:03<00:11,  1.20it/s]reading data:  28%|██▊       | 5/18 [00:04<00:10,  1.20it/s]reading data:  33%|███▎      | 6/18 [00:05<00:10,  1.17it/s]reading data:  39%|███▉      | 7/18 [00:06<00:09,  1.16it/s]reading data:  44%|████▍     | 8/18 [00:06<00:08,  1.16it/s]reading data:  50%|█████     | 9/18 [00:07<00:07,  1.14it/s]reading data:  56%|█████▌    | 10/18 [00:08<00:06,  1.15it/s]reading data:  61%|██████    | 11/18 [00:09<00:06,  1.16it/s]reading data:  67%|██████▋   | 12/18 [00:10<00:05,  1.15it/s]reading data:  72%|███████▏  | 13/18 [00:11<00:04,  1.16it/s]reading data:  78%|███████▊  | 14/18 [00:12<00:03,  1.15it/s]reading data:  83%|████████▎ | 15/18 [00:12<00:02,  1.16it/s]reading data:  89%|████████▉ | 16/18 [00:13<00:01,  1.18it/s]reading data:  94%|█████████▍| 17/18 [00:14<00:00,  1.20it/s]reading data: 100%|██████████| 18/18 [00:25<00:00,  3.91s/it]reading data: 100%|██████████| 18/18 [00:25<00:00,  1.43s/it]
+  0%|          | 0/17 [00:00<?, ?it/s] 29%|██▉       | 5/17 [00:00<00:00, 44.99it/s] 59%|█████▉    | 10/17 [00:00<00:00, 46.14it/s] 88%|████████▊ | 15/17 [00:00<00:00, 46.61it/s]100%|██████████| 17/17 [00:00<00:00, 46.66it/s]
+[2024-05-24 14:36:20,414 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 14:36:34,601 INFO] confusion matrix:
+[[7.02247191e-04 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 8.33567416e-01 0.00000000e+00 1.65730337e-01
+  0.00000000e+00 0.00000000e+00]
+ [1.14285714e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.48571429e-01 0.00000000e+00 4.00000000e-02
+  0.00000000e+00 0.00000000e+00]
+ [1.15321252e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.04448105e-01 0.00000000e+00 7.90774300e-02
+  0.00000000e+00 4.94233937e-03]
+ [0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.65517241e-01 0.00000000e+00 3.44827586e-02
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.18918919e-01 0.00000000e+00 8.10810811e-02
+  0.00000000e+00 0.00000000e+00]
+ [2.21130221e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.28746929e-01 0.00000000e+00 4.91400491e-02
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 8.80434783e-01 0.00000000e+00 1.19565217e-01
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.00000000e-01 0.00000000e+00 3.33333333e-01
+  0.00000000e+00 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 8.94736842e-01 0.00000000e+00 1.05263158e-01
+  0.00000000e+00 0.00000000e+00]
+ [2.63157895e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.80701754e-01 0.00000000e+00 1.92982456e-01
+  0.00000000e+00 0.00000000e+00]]
+[2024-05-24 14:36:34,909 INFO] 0 iteration, USE_EMA: True, {'train/sup_loss': tensor(2.4025, device='cuda:0'), 'train/unsup_loss': tensor(0., device='cuda:0'), 'train/total_loss': tensor(2.4025, device='cuda:0'), 'train/mask_ratio': tensor(1., device='cuda:0'), 'lr': 0.029999999988665375, 'train/prefecth_time': 93.293640625, 'train/run_time': 30.815126953125, 'eval/loss': tensor(114.5738, device='cuda:0'), 'eval/top-1-acc': 0.125, 'eval/top-5-acc': 0.2604166666666667, 'eval/precision': 0.019812499082650255, 'eval/recall': 0.12627825092712733, 'eval/F1': 0.027248841067996955, 'eval/AUC': 0.5057435971654434}, BEST_EVAL_ACC: 0.125, at 0 iters
+[2024-05-24 14:36:34,979 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/model_best.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 14:48:22,440 INFO] confusion matrix:
+[[9.23455056e-01 7.02247191e-04 4.91573034e-02 3.51123596e-03
+  5.61797753e-03 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 8.42696629e-03]
+ [3.42857143e-02 5.37142857e-01 4.00000000e-02 0.00000000e+00
+  0.00000000e+00 3.71428571e-01 1.71428571e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.05436573e-01 9.22570016e-02 6.80395387e-01 1.15321252e-02
+  4.94233937e-03 6.42504119e-02 1.81219110e-02 1.97693575e-02
+  0.00000000e+00 3.29489292e-03]
+ [1.65517241e-01 4.34482759e-01 8.27586207e-02 2.89655172e-01
+  0.00000000e+00 0.00000000e+00 1.37931034e-02 0.00000000e+00
+  0.00000000e+00 1.37931034e-02]
+ [3.51351351e-01 0.00000000e+00 3.10810811e-01 0.00000000e+00
+  2.56756757e-01 8.10810811e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.42260442e-02 4.66830467e-02 4.17690418e-02 7.37100737e-03
+  0.00000000e+00 8.59950860e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.43478261e-02 2.17391304e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.32608696e-01 3.91304348e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.66666667e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  6.66666667e-02 4.00000000e-01 0.00000000e+00 6.66666667e-02
+  0.00000000e+00 0.00000000e+00]
+ [6.84210526e-01 0.00000000e+00 5.26315789e-02 0.00000000e+00
+  2.63157895e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.45614035e-01 3.50877193e-02 2.01754386e-01 0.00000000e+00
+  0.00000000e+00 1.40350877e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.77192982e-01]]
+[2024-05-24 14:48:22,598 INFO] 2500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0481, device='cuda:0'), 'train/unsup_loss': tensor(0.3758, device='cuda:0'), 'train/total_loss': tensor(0.4239, device='cuda:0'), 'train/mask_ratio': tensor(0.2411, device='cuda:0'), 'lr': 0.029929129837581975, 'train/prefecth_time': 0.06244966506958008, 'train/run_time': 0.3058995056152344, 'eval/loss': tensor(0.8277, device='cuda:0'), 'eval/top-1-acc': 0.7529296875, 'eval/top-5-acc': 0.982421875, 'eval/precision': 0.5402207953447579, 'eval/recall': 0.43825200865428543, 'eval/F1': 0.4621796350010718, 'eval/AUC': 0.9011826248499898}, BEST_EVAL_ACC: 0.7529296875, at 2500 iters
+[2024-05-24 14:48:22,673 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/model_best.pth
+[2024-05-24 14:59:48,536 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 15:00:02,430 INFO] confusion matrix:
+[[9.19241573e-01 7.02247191e-04 5.61797753e-02 8.42696629e-03
+  1.40449438e-03 1.26404494e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.40449438e-03]
+ [4.57142857e-02 8.05714286e-01 3.42857143e-02 1.71428571e-02
+  0.00000000e+00 6.28571429e-02 3.42857143e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.23558484e-01 4.44810544e-02 7.54530478e-01 4.94233937e-03
+  3.29489292e-03 2.96540362e-02 1.31795717e-02 1.64744646e-03
+  0.00000000e+00 2.47116969e-02]
+ [1.24137931e-01 3.44827586e-02 1.17241379e-01 7.10344828e-01
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 6.89655172e-03
+  0.00000000e+00 6.89655172e-03]
+ [2.56756757e-01 0.00000000e+00 4.05405405e-01 0.00000000e+00
+  3.10810811e-01 0.00000000e+00 2.70270270e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [3.43980344e-02 4.66830467e-02 4.42260442e-02 7.37100737e-03
+  4.91400491e-03 8.62407862e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.52173913e-02 0.00000000e+00 0.00000000e+00 1.08695652e-02
+  0.00000000e+00 1.08695652e-02 9.13043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 2.66666667e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 6.00000000e-01
+  0.00000000e+00 6.66666667e-02]
+ [7.36842105e-01 0.00000000e+00 2.63157895e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.54385965e-01 1.75438596e-02 2.89473684e-01 0.00000000e+00
+  8.77192982e-03 3.50877193e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.94736842e-01]]
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 15:00:02,531 INFO] 5000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0776, device='cuda:0'), 'train/unsup_loss': tensor(0.3294, device='cuda:0'), 'train/total_loss': tensor(0.4070, device='cuda:0'), 'train/mask_ratio': tensor(0.2902, device='cuda:0'), 'lr': 0.029716967212376003, 'train/prefecth_time': 0.06148710250854492, 'train/run_time': 0.3307540588378906, 'eval/loss': tensor(0.7492, device='cuda:0'), 'eval/top-1-acc': 0.8212890625, 'eval/top-5-acc': 0.9768880208333334, 'eval/precision': 0.7126309380931026, 'eval/recall': 0.627083015767848, 'eval/F1': 0.6532662487411031, 'eval/AUC': 0.8991187514375719}, BEST_EVAL_ACC: 0.8212890625, at 5000 iters
+[2024-05-24 15:00:02,602 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/model_best.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 15:11:44,626 INFO] confusion matrix:
+[[9.22752809e-01 7.02247191e-04 5.05617978e-02 5.61797753e-03
+  4.91573034e-03 6.32022472e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.12921348e-03]
+ [5.71428571e-02 6.51428571e-01 6.28571429e-02 5.14285714e-02
+  0.00000000e+00 1.31428571e-01 4.57142857e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.75453048e-02 2.80065898e-02 8.51729819e-01 1.81219110e-02
+  3.29489292e-03 1.81219110e-02 6.58978583e-03 0.00000000e+00
+  0.00000000e+00 6.58978583e-03]
+ [1.79310345e-01 8.27586207e-02 1.10344828e-01 5.58620690e-01
+  3.44827586e-02 1.37931034e-02 6.89655172e-03 1.37931034e-02
+  0.00000000e+00 0.00000000e+00]
+ [6.75675676e-02 0.00000000e+00 2.97297297e-01 5.40540541e-02
+  4.86486486e-01 1.35135135e-02 5.40540541e-02 0.00000000e+00
+  0.00000000e+00 2.70270270e-02]
+ [6.87960688e-02 3.43980344e-02 4.17690418e-02 1.71990172e-02
+  2.45700246e-03 8.25552826e-01 7.37100737e-03 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [9.78260870e-02 1.08695652e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.41304348e-01 7.50000000e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 2.66666667e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 6.00000000e-01
+  0.00000000e+00 6.66666667e-02]
+ [6.31578947e-01 0.00000000e+00 3.68421053e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.28070175e-01 0.00000000e+00 2.45614035e-01 2.63157895e-02
+  8.77192982e-03 8.77192982e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 4.82456140e-01]]
+[2024-05-24 15:11:44,762 INFO] 7500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0027, device='cuda:0'), 'train/unsup_loss': tensor(0.2361, device='cuda:0'), 'train/total_loss': tensor(0.2388, device='cuda:0'), 'train/mask_ratio': tensor(0.1562, device='cuda:0'), 'lr': 0.029364513711904308, 'train/prefecth_time': 0.06137343978881836, 'train/run_time': 0.3163340759277344, 'eval/loss': tensor(0.7782, device='cuda:0'), 'eval/top-1-acc': 0.8238932291666666, 'eval/top-5-acc': 0.9853515625, 'eval/precision': 0.6871077001630959, 'eval/recall': 0.6129027341243588, 'eval/F1': 0.6431320497112706, 'eval/AUC': 0.9326470113222036}, BEST_EVAL_ACC: 0.8238932291666666, at 7500 iters
+[2024-05-24 15:11:44,838 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/model_best.pth
+[2024-05-24 15:23:15,625 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 15:23:29,448 INFO] confusion matrix:
+[[0.93328652 0.00140449 0.04283708 0.00491573 0.00351124 0.00491573
+  0.         0.         0.         0.00912921]
+ [0.06285714 0.70857143 0.01142857 0.00571429 0.         0.16571429
+  0.04571429 0.         0.         0.        ]
+ [0.08896211 0.02800659 0.8121911  0.01647446 0.00494234 0.02635914
+  0.01153213 0.         0.         0.01153213]
+ [0.14482759 0.         0.10344828 0.68965517 0.0137931  0.02758621
+  0.         0.02068966 0.         0.        ]
+ [0.09459459 0.         0.24324324 0.05405405 0.52702703 0.02702703
+  0.04054054 0.         0.         0.01351351]
+ [0.05651106 0.01719902 0.04422604 0.002457   0.002457   0.85257985
+  0.02211302 0.         0.         0.002457  ]
+ [0.07608696 0.01086957 0.         0.         0.         0.02173913
+  0.89130435 0.         0.         0.        ]
+ [0.06666667 0.         0.13333333 0.         0.         0.13333333
+  0.         0.26666667 0.         0.4       ]
+ [0.63157895 0.         0.36842105 0.         0.         0.
+  0.         0.         0.         0.        ]
+ [0.23684211 0.01754386 0.14912281 0.         0.00877193 0.
+  0.         0.         0.         0.5877193 ]]
+[2024-05-24 15:23:29,591 INFO] 10000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0027, device='cuda:0'), 'train/unsup_loss': tensor(0.1576, device='cuda:0'), 'train/total_loss': tensor(0.1604, device='cuda:0'), 'train/mask_ratio': tensor(0.1205, device='cuda:0'), 'lr': 0.028873433234428043, 'train/prefecth_time': 0.06142668914794922, 'train/run_time': 0.31965081787109373, 'eval/loss': tensor(0.7987, device='cuda:0'), 'eval/top-1-acc': 0.8414713541666666, 'eval/top-5-acc': 0.9879557291666666, 'eval/precision': 0.6935149227931655, 'eval/recall': 0.6269001413973527, 'eval/F1': 0.6504245424843061, 'eval/AUC': 0.9353877812214162}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 15:23:29,664 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/model_best.pth
+[2024-05-24 15:35:15,624 INFO] confusion matrix:
+[[9.43117978e-01 7.02247191e-04 2.94943820e-02 5.61797753e-03
+  3.51123596e-03 6.32022472e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.12359551e-02]
+ [5.71428571e-02 6.34285714e-01 8.00000000e-02 1.14285714e-02
+  5.71428571e-03 1.31428571e-01 8.00000000e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [9.71993410e-02 2.96540362e-02 7.80889621e-01 1.64744646e-02
+  9.88467875e-03 3.62438221e-02 1.97693575e-02 0.00000000e+00
+  0.00000000e+00 9.88467875e-03]
+ [1.44827586e-01 0.00000000e+00 6.20689655e-02 6.96551724e-01
+  0.00000000e+00 6.20689655e-02 0.00000000e+00 3.44827586e-02
+  0.00000000e+00 0.00000000e+00]
+ [9.45945946e-02 0.00000000e+00 2.29729730e-01 4.05405405e-02
+  5.67567568e-01 2.70270270e-02 1.35135135e-02 0.00000000e+00
+  0.00000000e+00 2.70270270e-02]
+ [5.40540541e-02 1.22850123e-02 5.65110565e-02 2.45700246e-03
+  2.45700246e-03 8.45208845e-01 2.70270270e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [8.69565217e-02 1.08695652e-01 1.08695652e-02 0.00000000e+00
+  0.00000000e+00 1.30434783e-01 6.63043478e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.33333333e-01 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 6.66666667e-02 0.00000000e+00 3.33333333e-01
+  0.00000000e+00 4.00000000e-01]
+ [6.84210526e-01 0.00000000e+00 2.63157895e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 0.00000000e+00]
+ [1.66666667e-01 1.75438596e-02 2.10526316e-01 0.00000000e+00
+  8.77192982e-03 0.00000000e+00 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 5.87719298e-01]]
+[2024-05-24 15:35:15,770 INFO] 12500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.1534, device='cuda:0'), 'train/total_loss': tensor(0.1536, device='cuda:0'), 'train/mask_ratio': tensor(0.1696, device='cuda:0'), 'lr': 0.028246044122512883, 'train/prefecth_time': 0.061999103546142575, 'train/run_time': 0.335578125, 'eval/loss': tensor(0.9292, device='cuda:0'), 'eval/top-1-acc': 0.8297526041666666, 'eval/top-5-acc': 0.9856770833333334, 'eval/precision': 0.7598990875065558, 'eval/recall': 0.6104349138602647, 'eval/F1': 0.6380460699712059, 'eval/AUC': 0.916273979264511}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 15:46:45,965 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 15:46:59,803 INFO] confusion matrix:
+[[8.41994382e-01 0.00000000e+00 1.15168539e-01 1.33426966e-02
+  7.02247191e-04 2.59831461e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.80898876e-03]
+ [8.57142857e-02 5.48571429e-01 7.42857143e-02 5.71428571e-03
+  0.00000000e+00 2.17142857e-01 6.85714286e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.76606260e-02 3.78912685e-02 7.89126853e-01 1.48270181e-02
+  4.94233937e-03 6.58978583e-02 1.64744646e-02 0.00000000e+00
+  0.00000000e+00 1.31795717e-02]
+ [1.58620690e-01 0.00000000e+00 4.13793103e-02 6.82758621e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 2.75862069e-02
+  0.00000000e+00 6.89655172e-03]
+ [6.75675676e-02 0.00000000e+00 4.72972973e-01 1.35135135e-02
+  3.10810811e-01 6.75675676e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.75675676e-02]
+ [4.17690418e-02 4.91400491e-03 6.38820639e-02 2.45700246e-03
+  2.45700246e-03 8.55036855e-01 2.94840295e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [4.34782609e-02 2.17391304e-02 4.34782609e-02 0.00000000e+00
+  0.00000000e+00 1.84782609e-01 7.06521739e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  0.00000000e+00 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 4.66666667e-01]
+ [1.05263158e-01 0.00000000e+00 7.89473684e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.05263158e-01]
+ [1.92982456e-01 1.75438596e-02 2.10526316e-01 8.77192982e-03
+  0.00000000e+00 1.14035088e-01 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 4.47368421e-01]]
+[2024-05-24 15:46:59,900 INFO] 15000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0021, device='cuda:0'), 'train/unsup_loss': tensor(0.0953, device='cuda:0'), 'train/total_loss': tensor(0.0974, device='cuda:0'), 'train/mask_ratio': tensor(0.1830, device='cuda:0'), 'lr': 0.027485308218362096, 'train/prefecth_time': 0.06147788619995117, 'train/run_time': 0.33772747802734376, 'eval/loss': tensor(1.2161, device='cuda:0'), 'eval/top-1-acc': 0.7688802083333334, 'eval/top-5-acc': 0.9820963541666666, 'eval/precision': 0.619016075370171, 'eval/recall': 0.5315522444024887, 'eval/F1': 0.5533068209915967, 'eval/AUC': 0.8925649978124818}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 15:58:43,080 INFO] confusion matrix:
+[[9.47331461e-01 1.40449438e-03 3.01966292e-02 4.21348315e-03
+  7.02247191e-04 4.91573034e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.12359551e-02]
+ [8.57142857e-02 5.54285714e-01 6.85714286e-02 1.14285714e-02
+  0.00000000e+00 2.28571429e-01 5.14285714e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [9.55518946e-02 3.62438221e-02 7.72652389e-01 1.48270181e-02
+  6.58978583e-03 4.61285008e-02 1.48270181e-02 0.00000000e+00
+  0.00000000e+00 1.31795717e-02]
+ [1.58620690e-01 0.00000000e+00 3.44827586e-02 7.03448276e-01
+  0.00000000e+00 6.20689655e-02 0.00000000e+00 2.75862069e-02
+  0.00000000e+00 1.37931034e-02]
+ [1.21621622e-01 0.00000000e+00 2.97297297e-01 1.35135135e-02
+  5.27027027e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 4.05405405e-02]
+ [5.89680590e-02 4.91400491e-03 6.38820639e-02 2.45700246e-03
+  9.82800983e-03 8.37837838e-01 2.21130221e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.43478261e-02 1.08695652e-02 3.26086957e-02 1.08695652e-02
+  0.00000000e+00 8.69565217e-02 8.04347826e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.66666667e-01 0.00000000e+00 2.00000000e-01
+  0.00000000e+00 4.66666667e-01]
+ [7.36842105e-01 0.00000000e+00 2.63157895e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.92982456e-01 1.75438596e-02 2.45614035e-01 0.00000000e+00
+  8.77192982e-03 5.26315789e-02 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 4.73684211e-01]]
+[2024-05-24 15:58:43,177 INFO] 17500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0031, device='cuda:0'), 'train/unsup_loss': tensor(0.0773, device='cuda:0'), 'train/total_loss': tensor(0.0804, device='cuda:0'), 'train/mask_ratio': tensor(0.1562, device='cuda:0'), 'lr': 0.02659481688125123, 'train/prefecth_time': 0.06163251113891602, 'train/run_time': 0.3211151428222656, 'eval/loss': tensor(1.0786, device='cuda:0'), 'eval/top-1-acc': 0.8229166666666666, 'eval/top-5-acc': 0.986328125, 'eval/precision': 0.6578228251286184, 'eval/recall': 0.5820614741097441, 'eval/F1': 0.6095380810664356, 'eval/AUC': 0.9109634609766084}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 16:10:15,727 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 16:10:29,555 INFO] confusion matrix:
+[[9.27668539e-01 7.02247191e-04 4.77528090e-02 5.61797753e-03
+  1.40449438e-03 9.83146067e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.02247191e-03]
+ [9.14285714e-02 5.65714286e-01 6.28571429e-02 2.28571429e-02
+  0.00000000e+00 2.11428571e-01 4.57142857e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [9.22570016e-02 3.45963756e-02 7.71004942e-01 1.31795717e-02
+  6.58978583e-03 5.27182867e-02 1.48270181e-02 0.00000000e+00
+  0.00000000e+00 1.48270181e-02]
+ [1.58620690e-01 0.00000000e+00 4.13793103e-02 6.96551724e-01
+  0.00000000e+00 6.20689655e-02 0.00000000e+00 2.75862069e-02
+  0.00000000e+00 1.37931034e-02]
+ [1.35135135e-01 0.00000000e+00 3.64864865e-01 1.35135135e-02
+  4.59459459e-01 1.35135135e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-02]
+ [4.91400491e-02 9.82800983e-03 6.87960688e-02 2.45700246e-03
+  7.37100737e-03 8.35380835e-01 2.70270270e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.52173913e-02 2.17391304e-02 2.17391304e-02 0.00000000e+00
+  0.00000000e+00 8.69565217e-02 8.04347826e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.66666667e-01 0.00000000e+00 2.00000000e-01
+  0.00000000e+00 4.66666667e-01]
+ [5.26315789e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.92982456e-01 1.75438596e-02 2.80701754e-01 0.00000000e+00
+  0.00000000e+00 8.77192982e-02 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 4.12280702e-01]]
+[2024-05-24 16:10:29,650 INFO] 20000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0005, device='cuda:0'), 'train/unsup_loss': tensor(0.1500, device='cuda:0'), 'train/total_loss': tensor(0.1505, device='cuda:0'), 'train/mask_ratio': tensor(0.1250, device='cuda:0'), 'lr': 0.025578774033074705, 'train/prefecth_time': 0.06283468627929688, 'train/run_time': 0.2674247741699219, 'eval/loss': tensor(1.1319, device='cuda:0'), 'eval/top-1-acc': 0.8095703125, 'eval/top-5-acc': 0.986328125, 'eval/precision': 0.6500425875442216, 'eval/recall': 0.5672408314199071, 'eval/F1': 0.5953799334358634, 'eval/AUC': 0.9081758722447939}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 16:22:12,955 INFO] confusion matrix:
+[[0.92907303 0.00140449 0.04494382 0.00632022 0.00210674 0.00491573
+  0.         0.         0.         0.01123596]
+ [0.09714286 0.46857143 0.10857143 0.01142857 0.         0.24571429
+  0.06857143 0.         0.         0.        ]
+ [0.09719934 0.02965404 0.76276771 0.01153213 0.00658979 0.05107084
+  0.03130148 0.         0.         0.00988468]
+ [0.2        0.         0.10344828 0.62758621 0.         0.04137931
+  0.         0.02758621 0.         0.        ]
+ [0.12162162 0.         0.31081081 0.01351351 0.51351351 0.01351351
+  0.         0.         0.         0.02702703]
+ [0.05651106 0.01228501 0.1007371  0.004914   0.00982801 0.77395577
+  0.03931204 0.         0.         0.002457  ]
+ [0.06521739 0.         0.05434783 0.         0.         0.08695652
+  0.79347826 0.         0.         0.        ]
+ [0.06666667 0.         0.06666667 0.         0.06666667 0.26666667
+  0.         0.06666667 0.         0.46666667]
+ [0.63157895 0.         0.31578947 0.         0.         0.
+  0.         0.         0.         0.05263158]
+ [0.20175439 0.00877193 0.26315789 0.         0.00877193 0.07894737
+  0.00877193 0.         0.         0.42982456]]
+[2024-05-24 16:22:13,081 INFO] 22500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0009, device='cuda:0'), 'train/unsup_loss': tensor(0.0626, device='cuda:0'), 'train/total_loss': tensor(0.0635, device='cuda:0'), 'train/mask_ratio': tensor(0.0893, device='cuda:0'), 'lr': 0.024441976312044606, 'train/prefecth_time': 0.06174310302734375, 'train/run_time': 0.3031807861328125, 'eval/loss': tensor(1.1730, device='cuda:0'), 'eval/top-1-acc': 0.7926432291666666, 'eval/top-5-acc': 0.9840494791666666, 'eval/precision': 0.6035627076960903, 'eval/recall': 0.5365437155634296, 'eval/F1': 0.5570396063734154, 'eval/AUC': 0.8951024391227422}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 16:33:42,405 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 16:33:56,352 INFO] confusion matrix:
+[[0.93469101 0.00140449 0.03932584 0.00632022 0.00140449 0.00491573
+  0.         0.         0.         0.0119382 ]
+ [0.09714286 0.50285714 0.06285714 0.01714286 0.         0.26285714
+  0.05714286 0.         0.         0.        ]
+ [0.09719934 0.02800659 0.75123558 0.01317957 0.00329489 0.0675453
+  0.02306425 0.         0.         0.01647446]
+ [0.17931034 0.         0.04137931 0.68275862 0.         0.07586207
+  0.         0.0137931  0.         0.00689655]
+ [0.12162162 0.         0.31081081 0.01351351 0.5        0.01351351
+  0.         0.         0.         0.04054054]
+ [0.05651106 0.01474201 0.07616708 0.00737101 0.00737101 0.81081081
+  0.02702703 0.         0.         0.        ]
+ [0.07608696 0.         0.0326087  0.         0.         0.08695652
+  0.80434783 0.         0.         0.        ]
+ [0.06666667 0.         0.         0.         0.06666667 0.26666667
+  0.         0.13333333 0.         0.46666667]
+ [0.63157895 0.         0.31578947 0.         0.         0.
+  0.         0.         0.         0.05263158]
+ [0.16666667 0.01754386 0.27192982 0.         0.         0.07017544
+  0.00877193 0.         0.         0.46491228]]
+[2024-05-24 16:33:56,511 INFO] 25000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0014, device='cuda:0'), 'train/unsup_loss': tensor(0.0826, device='cuda:0'), 'train/total_loss': tensor(0.0841, device='cuda:0'), 'train/mask_ratio': tensor(0.1518, device='cuda:0'), 'lr': 0.023189790428234124, 'train/prefecth_time': 0.06560358428955078, 'train/run_time': 0.3399004211425781, 'eval/loss': tensor(1.1887, device='cuda:0'), 'eval/top-1-acc': 0.8040364583333334, 'eval/top-5-acc': 0.9873046875, 'eval/precision': 0.6481731721425987, 'eval/recall': 0.5584946610559102, 'eval/F1': 0.5840704415412585, 'eval/AUC': 0.9001007461305308}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 16:45:39,849 INFO] confusion matrix:
+[[8.20224719e-01 7.02247191e-04 1.19382022e-01 5.61797753e-03
+  7.02247191e-04 4.63483146e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.02247191e-03]
+ [6.85714286e-02 4.97142857e-01 9.71428571e-02 1.14285714e-02
+  0.00000000e+00 2.91428571e-01 3.42857143e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [5.76606260e-02 2.96540362e-02 7.62767710e-01 1.15321252e-02
+  1.64744646e-03 9.88467875e-02 1.81219110e-02 0.00000000e+00
+  0.00000000e+00 1.97693575e-02]
+ [1.44827586e-01 0.00000000e+00 4.82758621e-02 6.96551724e-01
+  0.00000000e+00 9.65517241e-02 0.00000000e+00 6.89655172e-03
+  0.00000000e+00 6.89655172e-03]
+ [8.10810811e-02 0.00000000e+00 4.45945946e-01 0.00000000e+00
+  3.24324324e-01 5.40540541e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 9.45945946e-02]
+ [2.70270270e-02 1.96560197e-02 9.09090909e-02 9.82800983e-03
+  7.37100737e-03 8.25552826e-01 1.71990172e-02 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [6.52173913e-02 0.00000000e+00 4.34782609e-02 0.00000000e+00
+  0.00000000e+00 1.52173913e-01 7.39130435e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 6.66666667e-02 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 6.66666667e-02
+  0.00000000e+00 4.66666667e-01]
+ [1.57894737e-01 0.00000000e+00 7.36842105e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.05263158e-01]
+ [1.31578947e-01 1.75438596e-02 2.89473684e-01 0.00000000e+00
+  0.00000000e+00 1.92982456e-01 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 3.59649123e-01]]
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 16:45:39,949 INFO] 27500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0020, device='cuda:0'), 'train/unsup_loss': tensor(0.0582, device='cuda:0'), 'train/total_loss': tensor(0.0602, device='cuda:0'), 'train/mask_ratio': tensor(0.1205, device='cuda:0'), 'lr': 0.0218281278278679, 'train/prefecth_time': 0.06183935928344726, 'train/run_time': 0.281965576171875, 'eval/loss': tensor(1.4232, device='cuda:0'), 'eval/top-1-acc': 0.7451171875, 'eval/top-5-acc': 0.9833984375, 'eval/precision': 0.6211945564172938, 'eval/recall': 0.5092010384564777, 'eval/F1': 0.5309096941626021, 'eval/AUC': 0.875551997061256}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 16:57:10,375 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 16:57:24,293 INFO] confusion matrix:
+[[9.13623596e-01 7.02247191e-04 6.46067416e-02 2.80898876e-03
+  7.02247191e-04 1.54494382e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10674157e-03]
+ [8.00000000e-02 5.42857143e-01 7.42857143e-02 2.28571429e-02
+  0.00000000e+00 2.34285714e-01 4.57142857e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [9.06095552e-02 3.29489292e-02 7.16639209e-01 1.15321252e-02
+  4.94233937e-03 1.12026359e-01 1.31795717e-02 0.00000000e+00
+  0.00000000e+00 1.81219110e-02]
+ [1.72413793e-01 0.00000000e+00 4.82758621e-02 6.89655172e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 6.89655172e-03
+  0.00000000e+00 0.00000000e+00]
+ [1.62162162e-01 0.00000000e+00 3.24324324e-01 1.35135135e-02
+  3.64864865e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.35135135e-01]
+ [5.65110565e-02 1.22850123e-02 6.38820639e-02 9.82800983e-03
+  7.37100737e-03 8.18181818e-01 2.94840295e-02 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [7.60869565e-02 0.00000000e+00 3.26086957e-02 0.00000000e+00
+  0.00000000e+00 1.63043478e-01 7.28260870e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 2.66666667e-01 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [2.63157895e-01 0.00000000e+00 5.78947368e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.57894737e-01]
+ [2.45614035e-01 1.75438596e-02 2.80701754e-01 0.00000000e+00
+  0.00000000e+00 8.77192982e-02 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 3.59649123e-01]]
+[2024-05-24 16:57:24,432 INFO] 30000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0006, device='cuda:0'), 'train/unsup_loss': tensor(0.1418, device='cuda:0'), 'train/total_loss': tensor(0.1424, device='cuda:0'), 'train/mask_ratio': tensor(0.1562, device='cuda:0'), 'lr': 0.020363416785966613, 'train/prefecth_time': 0.06072217559814453, 'train/run_time': 0.30197451782226564, 'eval/loss': tensor(1.2927, device='cuda:0'), 'eval/top-1-acc': 0.7815755208333334, 'eval/top-5-acc': 0.984375, 'eval/precision': 0.652731955418216, 'eval/recall': 0.5267065128754504, 'eval/F1': 0.5586396193708245, 'eval/AUC': 0.8955605970997733}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 17:09:07,770 INFO] confusion matrix:
+[[9.36797753e-01 7.02247191e-04 4.35393258e-02 2.80898876e-03
+  1.40449438e-03 9.83146067e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 4.91573034e-03]
+ [8.57142857e-02 5.37142857e-01 8.57142857e-02 2.85714286e-02
+  0.00000000e+00 2.22857143e-01 4.00000000e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [9.55518946e-02 3.13014827e-02 7.41350906e-01 1.31795717e-02
+  4.94233937e-03 8.56672158e-02 9.88467875e-03 0.00000000e+00
+  0.00000000e+00 1.81219110e-02]
+ [1.65517241e-01 0.00000000e+00 2.75862069e-02 7.10344828e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 1.37931034e-02
+  0.00000000e+00 0.00000000e+00]
+ [1.08108108e-01 0.00000000e+00 2.83783784e-01 0.00000000e+00
+  4.86486486e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.21621622e-01]
+ [4.91400491e-02 1.71990172e-02 7.12530713e-02 1.47420147e-02
+  4.91400491e-03 8.13267813e-01 2.94840295e-02 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [7.60869565e-02 1.08695652e-02 2.17391304e-02 2.17391304e-02
+  0.00000000e+00 9.78260870e-02 7.71739130e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 2.00000000e-01 0.00000000e+00
+  0.00000000e+00 2.66666667e-01 0.00000000e+00 2.00000000e-01
+  0.00000000e+00 2.66666667e-01]
+ [3.68421053e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 1.05263158e-01]
+ [2.10526316e-01 1.75438596e-02 2.80701754e-01 0.00000000e+00
+  0.00000000e+00 9.64912281e-02 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 3.85964912e-01]]
+[2024-05-24 17:09:07,892 INFO] 32500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0026, device='cuda:0'), 'train/unsup_loss': tensor(0.1346, device='cuda:0'), 'train/total_loss': tensor(0.1372, device='cuda:0'), 'train/mask_ratio': tensor(0.1027, device='cuda:0'), 'lr': 0.01880257205909379, 'train/prefecth_time': 0.06241996765136719, 'train/run_time': 0.33122509765625, 'eval/loss': tensor(1.2479, device='cuda:0'), 'eval/top-1-acc': 0.8030598958333334, 'eval/top-5-acc': 0.9850260416666666, 'eval/precision': 0.761284388275177, 'eval/recall': 0.5635726265050758, 'eval/F1': 0.6006318934397619, 'eval/AUC': 0.9097590978113717}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 17:20:37,456 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 17:20:51,251 INFO] confusion matrix:
+[[9.45224719e-01 7.02247191e-04 3.65168539e-02 3.51123596e-03
+  7.02247191e-04 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 4.21348315e-03]
+ [8.00000000e-02 5.54285714e-01 7.42857143e-02 2.28571429e-02
+  0.00000000e+00 2.28571429e-01 3.42857143e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [1.03789127e-01 2.96540362e-02 7.49588138e-01 1.48270181e-02
+  4.94233937e-03 7.24876442e-02 6.58978583e-03 0.00000000e+00
+  0.00000000e+00 1.81219110e-02]
+ [1.44827586e-01 0.00000000e+00 4.82758621e-02 7.24137931e-01
+  0.00000000e+00 7.58620690e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.89655172e-03]
+ [1.35135135e-01 0.00000000e+00 1.62162162e-01 0.00000000e+00
+  5.54054054e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.48648649e-01]
+ [5.40540541e-02 1.96560197e-02 6.38820639e-02 1.96560197e-02
+  0.00000000e+00 8.05896806e-01 3.19410319e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [6.52173913e-02 1.08695652e-02 3.26086957e-02 0.00000000e+00
+  0.00000000e+00 1.19565217e-01 7.71739130e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 2.00000000e-01 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 2.66666667e-01]
+ [7.89473684e-01 0.00000000e+00 2.10526316e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.28070175e-01 1.75438596e-02 2.10526316e-01 0.00000000e+00
+  8.77192982e-03 7.89473684e-02 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 4.47368421e-01]]
+[2024-05-24 17:20:51,405 INFO] 35000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.0664, device='cuda:0'), 'train/total_loss': tensor(0.0666, device='cuda:0'), 'train/mask_ratio': tensor(0.0937, device='cuda:0'), 'lr': 0.017152962241471108, 'train/prefecth_time': 0.06292889785766602, 'train/run_time': 0.29347225952148437, 'eval/loss': tensor(1.2936, device='cuda:0'), 'eval/top-1-acc': 0.8125, 'eval/top-5-acc': 0.9820963541666666, 'eval/precision': 0.7127066898471347, 'eval/recall': 0.568562824757843, 'eval/F1': 0.6007408775245903, 'eval/AUC': 0.9060801533623543}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 17:32:34,810 INFO] confusion matrix:
+[[9.34691011e-01 7.02247191e-04 4.42415730e-02 3.51123596e-03
+  1.40449438e-03 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.32022472e-03]
+ [8.57142857e-02 5.42857143e-01 8.57142857e-02 2.28571429e-02
+  0.00000000e+00 2.17142857e-01 4.00000000e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.71993410e-02 3.29489292e-02 7.41350906e-01 1.48270181e-02
+  3.29489292e-03 7.41350906e-02 1.15321252e-02 0.00000000e+00
+  0.00000000e+00 2.47116969e-02]
+ [1.31034483e-01 0.00000000e+00 4.82758621e-02 7.31034483e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.89655172e-03]
+ [1.21621622e-01 0.00000000e+00 1.62162162e-01 0.00000000e+00
+  5.54054054e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.62162162e-01]
+ [5.15970516e-02 2.94840295e-02 6.63390663e-02 1.96560197e-02
+  0.00000000e+00 7.88697789e-01 3.93120393e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [6.52173913e-02 1.08695652e-02 3.26086957e-02 0.00000000e+00
+  0.00000000e+00 8.69565217e-02 8.04347826e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 3.33333333e-01 0.00000000e+00
+  6.66666667e-02 2.00000000e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 2.00000000e-01]
+ [6.31578947e-01 0.00000000e+00 3.68421053e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [2.36842105e-01 1.75438596e-02 2.19298246e-01 0.00000000e+00
+  0.00000000e+00 7.89473684e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.29824561e-01]]
+[2024-05-24 17:32:34,933 INFO] 37500 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0004, device='cuda:0'), 'train/unsup_loss': tensor(0.0448, device='cuda:0'), 'train/total_loss': tensor(0.0452, device='cuda:0'), 'train/mask_ratio': tensor(0.1027, device='cuda:0'), 'lr': 0.015422374978570843, 'train/prefecth_time': 0.06425702667236328, 'train/run_time': 0.3277127685546875, 'eval/loss': tensor(1.3732, device='cuda:0'), 'eval/top-1-acc': 0.8037109375, 'eval/top-5-acc': 0.9814453125, 'eval/precision': 0.69854017988828, 'eval/recall': 0.5660191106522912, 'eval/F1': 0.5925585800690496, 'eval/AUC': 0.903908389529879}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 17:44:04,602 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+[2024-05-24 17:44:18,432 INFO] confusion matrix:
+[[9.36797753e-01 7.02247191e-04 4.77528090e-02 2.80898876e-03
+  7.02247191e-04 9.83146067e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.40449438e-03]
+ [6.85714286e-02 5.25714286e-01 9.14285714e-02 2.85714286e-02
+  0.00000000e+00 2.40000000e-01 4.00000000e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [1.00494234e-01 3.13014827e-02 7.41350906e-01 1.15321252e-02
+  3.29489292e-03 7.90774300e-02 1.81219110e-02 0.00000000e+00
+  1.64744646e-03 1.31795717e-02]
+ [1.37931034e-01 0.00000000e+00 6.20689655e-02 7.03448276e-01
+  0.00000000e+00 9.65517241e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.21621622e-01 0.00000000e+00 2.02702703e-01 1.35135135e-02
+  4.86486486e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.75675676e-01]
+ [5.40540541e-02 1.71990172e-02 7.12530713e-02 4.91400491e-03
+  0.00000000e+00 8.10810811e-01 3.68550369e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [4.34782609e-02 1.08695652e-02 3.26086957e-02 0.00000000e+00
+  0.00000000e+00 6.52173913e-02 8.47826087e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 3.33333333e-01 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [4.73684211e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.26315789e-02]
+ [2.36842105e-01 0.00000000e+00 2.28070175e-01 0.00000000e+00
+  0.00000000e+00 9.64912281e-02 8.77192982e-03 0.00000000e+00
+  0.00000000e+00 4.29824561e-01]]
+[2024-05-24 17:44:18,565 INFO] 40000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0008, device='cuda:0'), 'train/unsup_loss': tensor(0.0298, device='cuda:0'), 'train/total_loss': tensor(0.0306, device='cuda:0'), 'train/mask_ratio': tensor(0.0759, device='cuda:0'), 'lr': 0.013618980202408633, 'train/prefecth_time': 0.06460006713867188, 'train/run_time': 0.3002460021972656, 'eval/loss': tensor(1.3501, device='cuda:0'), 'eval/top-1-acc': 0.8050130208333334, 'eval/top-5-acc': 0.9820963541666666, 'eval/precision': 0.7142112638418293, 'eval/recall': 0.5615592499471557, 'eval/F1': 0.5926393934103271, 'eval/AUC': 0.9031570050570994}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 17:49:55,948 INFO] confusion matrix:
+[[9.35393258e-01 7.02247191e-04 4.77528090e-02 3.51123596e-03
+  1.40449438e-03 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10674157e-03]
+ [8.00000000e-02 5.42857143e-01 8.57142857e-02 3.42857143e-02
+  0.00000000e+00 2.17142857e-01 3.42857143e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.55518946e-02 3.13014827e-02 7.57825371e-01 1.15321252e-02
+  3.29489292e-03 6.42504119e-02 1.48270181e-02 0.00000000e+00
+  0.00000000e+00 2.14168040e-02]
+ [1.51724138e-01 0.00000000e+00 5.51724138e-02 7.10344828e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.35135135e-01 0.00000000e+00 1.75675676e-01 1.35135135e-02
+  5.27027027e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.48648649e-01]
+ [5.40540541e-02 1.47420147e-02 8.59950860e-02 4.91400491e-03
+  0.00000000e+00 7.98525799e-01 3.93120393e-02 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [3.26086957e-02 1.08695652e-02 3.26086957e-02 0.00000000e+00
+  0.00000000e+00 6.52173913e-02 8.58695652e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 3.33333333e-01 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [5.26315789e-01 0.00000000e+00 4.21052632e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.26315789e-02]
+ [2.36842105e-01 8.77192982e-03 2.28070175e-01 0.00000000e+00
+  0.00000000e+00 9.64912281e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.12280702e-01]]
+[2024-05-24 17:49:56,128 INFO] 41000 iteration, USE_EMA: True, {'train/sup_loss': tensor(9.9139e-05, device='cuda:0'), 'train/unsup_loss': tensor(0.0378, device='cuda:0'), 'train/total_loss': tensor(0.0379, device='cuda:0'), 'train/mask_ratio': tensor(0.0982, device='cuda:0'), 'lr': 0.012879132605877914, 'train/prefecth_time': 0.06281216049194335, 'train/run_time': 0.3037439880371094, 'eval/loss': tensor(1.3729, device='cuda:0'), 'eval/top-1-acc': 0.8079427083333334, 'eval/top-5-acc': 0.9811197916666666, 'eval/precision': 0.7121327901598684, 'eval/recall': 0.5676283112360228, 'eval/F1': 0.5970056462339981, 'eval/AUC': 0.9022399829817074}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 17:54:46,197 INFO] confusion matrix:
+[[9.32584270e-01 7.02247191e-04 5.19662921e-02 3.51123596e-03
+  1.40449438e-03 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 7.02247191e-04]
+ [8.57142857e-02 5.37142857e-01 8.00000000e-02 2.85714286e-02
+  0.00000000e+00 2.34285714e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.22570016e-02 3.29489292e-02 7.61120264e-01 1.31795717e-02
+  3.29489292e-03 6.42504119e-02 1.31795717e-02 0.00000000e+00
+  0.00000000e+00 1.97693575e-02]
+ [1.58620690e-01 0.00000000e+00 5.51724138e-02 7.03448276e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.35135135e-01 0.00000000e+00 1.62162162e-01 0.00000000e+00
+  5.40540541e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.62162162e-01]
+ [5.40540541e-02 1.71990172e-02 8.59950860e-02 7.37100737e-03
+  0.00000000e+00 7.88697789e-01 4.17690418e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [4.34782609e-02 1.08695652e-02 3.26086957e-02 0.00000000e+00
+  0.00000000e+00 6.52173913e-02 8.47826087e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 4.00000000e-01 0.00000000e+00
+  6.66666667e-02 2.00000000e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [5.78947368e-01 0.00000000e+00 3.68421053e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.26315789e-02]
+ [2.19298246e-01 1.75438596e-02 2.19298246e-01 0.00000000e+00
+  0.00000000e+00 8.77192982e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.38596491e-01]]
+[2024-05-24 17:54:46,325 INFO] 42000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0007, device='cuda:0'), 'train/unsup_loss': tensor(0.0223, device='cuda:0'), 'train/total_loss': tensor(0.0230, device='cuda:0'), 'train/mask_ratio': tensor(0.0536, device='cuda:0'), 'lr': 0.01212955361395665, 'train/prefecth_time': 0.061238273620605466, 'train/run_time': 0.2992322692871094, 'eval/loss': tensor(1.4211, device='cuda:0'), 'eval/top-1-acc': 0.8063151041666666, 'eval/top-5-acc': 0.9811197916666666, 'eval/precision': 0.7121344948905792, 'eval/recall': 0.5683289907015535, 'eval/F1': 0.5981373407536956, 'eval/AUC': 0.8974752611789091}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 17:59:36,345 INFO] confusion matrix:
+[[9.33988764e-01 7.02247191e-04 5.05617978e-02 2.80898876e-03
+  2.10674157e-03 7.02247191e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.80898876e-03]
+ [8.57142857e-02 5.54285714e-01 8.00000000e-02 2.85714286e-02
+  0.00000000e+00 2.11428571e-01 3.42857143e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.71993410e-02 3.45963756e-02 7.51235585e-01 1.15321252e-02
+  3.29489292e-03 7.41350906e-02 9.88467875e-03 0.00000000e+00
+  0.00000000e+00 1.81219110e-02]
+ [1.51724138e-01 0.00000000e+00 4.82758621e-02 7.03448276e-01
+  0.00000000e+00 8.96551724e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.89655172e-03]
+ [1.35135135e-01 0.00000000e+00 1.35135135e-01 0.00000000e+00
+  5.27027027e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.02702703e-01]
+ [5.65110565e-02 3.19410319e-02 9.09090909e-02 1.22850123e-02
+  0.00000000e+00 7.64127764e-01 3.93120393e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [4.34782609e-02 1.08695652e-02 3.26086957e-02 1.08695652e-02
+  0.00000000e+00 8.69565217e-02 8.15217391e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 3.33333333e-01 0.00000000e+00
+  0.00000000e+00 3.33333333e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [6.31578947e-01 0.00000000e+00 2.63157895e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 5.26315789e-02]
+ [2.28070175e-01 1.75438596e-02 2.45614035e-01 0.00000000e+00
+  0.00000000e+00 7.01754386e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.21052632e-01]]
+[2024-05-24 17:59:36,461 INFO] 43000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0003, device='cuda:0'), 'train/unsup_loss': tensor(0.0346, device='cuda:0'), 'train/total_loss': tensor(0.0349, device='cuda:0'), 'train/mask_ratio': tensor(0.0580, device='cuda:0'), 'lr': 0.01137080960403764, 'train/prefecth_time': 0.06485196685791016, 'train/run_time': 0.322260986328125, 'eval/loss': tensor(1.4269, device='cuda:0'), 'eval/top-1-acc': 0.8011067708333334, 'eval/top-5-acc': 0.9807942708333334, 'eval/precision': 0.801946646887154, 'eval/recall': 0.5656348065355006, 'eval/F1': 0.6003491915575176, 'eval/AUC': 0.8954052632030439}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 18:04:39,509 INFO] confusion matrix:
+[[9.32584270e-01 7.02247191e-04 5.05617978e-02 2.80898876e-03
+  7.02247191e-04 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.51123596e-03]
+ [8.57142857e-02 5.65714286e-01 9.14285714e-02 2.28571429e-02
+  0.00000000e+00 2.00000000e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.88467875e-02 3.29489292e-02 7.46293245e-01 1.31795717e-02
+  4.94233937e-03 7.41350906e-02 1.31795717e-02 0.00000000e+00
+  0.00000000e+00 1.64744646e-02]
+ [1.44827586e-01 0.00000000e+00 5.51724138e-02 7.10344828e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 6.89655172e-03]
+ [1.08108108e-01 0.00000000e+00 1.21621622e-01 0.00000000e+00
+  5.81081081e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.89189189e-01]
+ [5.89680590e-02 2.45700246e-02 8.35380835e-02 9.82800983e-03
+  0.00000000e+00 7.83783784e-01 3.68550369e-02 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [4.34782609e-02 3.26086957e-02 3.26086957e-02 1.08695652e-02
+  0.00000000e+00 6.52173913e-02 8.15217391e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 3.33333333e-01 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [5.26315789e-01 0.00000000e+00 4.21052632e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 0.00000000e+00]
+ [2.63157895e-01 1.75438596e-02 2.10526316e-01 0.00000000e+00
+  0.00000000e+00 7.89473684e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.12280702e-01]]
+[2024-05-24 18:04:39,684 INFO] 44000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0003, device='cuda:0'), 'train/unsup_loss': tensor(0.0664, device='cuda:0'), 'train/total_loss': tensor(0.0667, device='cuda:0'), 'train/mask_ratio': tensor(0.0893, device='cuda:0'), 'lr': 0.010603473878546345, 'train/prefecth_time': 0.06979174041748047, 'train/run_time': 0.30201446533203125, 'eval/loss': tensor(1.4408, device='cuda:0'), 'eval/top-1-acc': 0.8040364583333334, 'eval/top-5-acc': 0.9811197916666666, 'eval/precision': 0.8075950405505855, 'eval/recall': 0.5733264498637236, 'eval/F1': 0.6078050976363504, 'eval/AUC': 0.8989924815652881}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 18:09:15,766 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+[2024-05-24 18:10:17,276 INFO] confusion matrix:
+[[9.31179775e-01 0.00000000e+00 5.54775281e-02 2.80898876e-03
+  7.02247191e-04 7.72471910e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10674157e-03]
+ [8.00000000e-02 5.48571429e-01 8.57142857e-02 2.85714286e-02
+  0.00000000e+00 2.22857143e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [1.02141680e-01 3.29489292e-02 7.36408567e-01 1.48270181e-02
+  4.94233937e-03 7.57825371e-02 1.15321252e-02 0.00000000e+00
+  0.00000000e+00 2.14168040e-02]
+ [1.31034483e-01 0.00000000e+00 4.82758621e-02 7.24137931e-01
+  0.00000000e+00 9.65517241e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.35135135e-01 0.00000000e+00 1.08108108e-01 0.00000000e+00
+  5.67567568e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.89189189e-01]
+ [6.63390663e-02 2.21130221e-02 8.35380835e-02 7.37100737e-03
+  0.00000000e+00 7.76412776e-01 4.17690418e-02 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [4.34782609e-02 3.26086957e-02 3.26086957e-02 1.08695652e-02
+  0.00000000e+00 6.52173913e-02 8.15217391e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 3.33333333e-01 0.00000000e+00
+  6.66666667e-02 2.66666667e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [5.78947368e-01 0.00000000e+00 3.68421053e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 0.00000000e+00]
+ [2.80701754e-01 1.75438596e-02 2.19298246e-01 0.00000000e+00
+  0.00000000e+00 7.01754386e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 3.94736842e-01]]
+[2024-05-24 18:10:17,431 INFO] 45000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0002, device='cuda:0'), 'train/unsup_loss': tensor(0.0376, device='cuda:0'), 'train/total_loss': tensor(0.0378, device='cuda:0'), 'train/mask_ratio': tensor(0.0402, device='cuda:0'), 'lr': 0.009828126231756995, 'train/prefecth_time': 0.0609617919921875, 'train/run_time': 0.28721868896484376, 'eval/loss': tensor(1.4859, device='cuda:0'), 'eval/top-1-acc': 0.7991536458333334, 'eval/top-5-acc': 0.9798177083333334, 'eval/precision': 0.8037731245142241, 'eval/recall': 0.5680197191279048, 'eval/F1': 0.6025464417121758, 'eval/AUC': 0.8971661425865866}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+[2024-05-24 18:15:07,050 INFO] confusion matrix:
+[[9.26264045e-01 1.40449438e-03 5.68820225e-02 2.80898876e-03
+  7.02247191e-04 9.12921348e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.80898876e-03]
+ [8.57142857e-02 5.60000000e-01 7.42857143e-02 2.85714286e-02
+  0.00000000e+00 2.22857143e-01 2.28571429e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.88467875e-02 3.13014827e-02 7.26523888e-01 1.64744646e-02
+  4.94233937e-03 8.07248764e-02 1.31795717e-02 0.00000000e+00
+  0.00000000e+00 2.80065898e-02]
+ [1.31034483e-01 0.00000000e+00 4.82758621e-02 7.31034483e-01
+  0.00000000e+00 8.96551724e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.35135135e-01 0.00000000e+00 9.45945946e-02 0.00000000e+00
+  5.54054054e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.16216216e-01]
+ [6.38820639e-02 2.45700246e-02 8.59950860e-02 1.22850123e-02
+  0.00000000e+00 7.69041769e-01 3.93120393e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [4.34782609e-02 3.26086957e-02 3.26086957e-02 3.26086957e-02
+  0.00000000e+00 6.52173913e-02 7.93478261e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 4.00000000e-01 0.00000000e+00
+  6.66666667e-02 2.00000000e-01 0.00000000e+00 1.33333333e-01
+  0.00000000e+00 1.33333333e-01]
+ [4.73684211e-01 0.00000000e+00 4.21052632e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  5.26315789e-02 5.26315789e-02]
+ [2.36842105e-01 1.75438596e-02 2.36842105e-01 0.00000000e+00
+  0.00000000e+00 7.89473684e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.12280702e-01]]
+[2024-05-24 18:15:07,212 INFO] 46000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0005, device='cuda:0'), 'train/unsup_loss': tensor(0.0544, device='cuda:0'), 'train/total_loss': tensor(0.0549, device='cuda:0'), 'train/mask_ratio': tensor(0.0357, device='cuda:0'), 'lr': 0.009045352511703542, 'train/prefecth_time': 0.0626769905090332, 'train/run_time': 0.32811212158203124, 'eval/loss': tensor(1.5200, device='cuda:0'), 'eval/top-1-acc': 0.7945963541666666, 'eval/top-5-acc': 0.9794921875, 'eval/precision': 0.7941435184119847, 'eval/recall': 0.5658642113676557, 'eval/F1': 0.5979220504970775, 'eval/AUC': 0.8950017334814097}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 18:19:56,920 INFO] confusion matrix:
+[[9.05196629e-01 0.00000000e+00 7.30337079e-02 2.80898876e-03
+  0.00000000e+00 1.75561798e-02 7.02247191e-04 0.00000000e+00
+  0.00000000e+00 7.02247191e-04]
+ [8.00000000e-02 5.25714286e-01 1.02857143e-01 1.14285714e-02
+  0.00000000e+00 2.17142857e-01 5.71428571e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.06095552e-02 2.80065898e-02 7.34761120e-01 1.48270181e-02
+  3.29489292e-03 8.73146623e-02 1.48270181e-02 0.00000000e+00
+  0.00000000e+00 2.63591433e-02]
+ [1.31034483e-01 0.00000000e+00 6.89655172e-02 6.96551724e-01
+  0.00000000e+00 1.03448276e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.08108108e-01 0.00000000e+00 2.70270270e-01 1.35135135e-02
+  4.18918919e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.89189189e-01]
+ [5.89680590e-02 2.45700246e-02 7.86240786e-02 1.71990172e-02
+  0.00000000e+00 7.46928747e-01 6.87960688e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [5.43478261e-02 1.08695652e-02 3.26086957e-02 1.08695652e-02
+  0.00000000e+00 5.43478261e-02 8.36956522e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 4.00000000e-01 0.00000000e+00
+  0.00000000e+00 3.33333333e-01 0.00000000e+00 6.66666667e-02
+  0.00000000e+00 1.33333333e-01]
+ [3.68421053e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.57894737e-01]
+ [2.54385965e-01 1.75438596e-02 2.45614035e-01 0.00000000e+00
+  0.00000000e+00 1.05263158e-01 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 3.59649123e-01]]
+[2024-05-24 18:19:57,076 INFO] 47000 iteration, USE_EMA: True, {'train/sup_loss': tensor(3.6529e-05, device='cuda:0'), 'train/unsup_loss': tensor(0.0368, device='cuda:0'), 'train/total_loss': tensor(0.0369, device='cuda:0'), 'train/mask_ratio': tensor(0.0134, device='cuda:0'), 'lr': 0.008255744177516358, 'train/prefecth_time': 0.06273740768432617, 'train/run_time': 0.3010549621582031, 'eval/loss': tensor(1.6041, device='cuda:0'), 'eval/top-1-acc': 0.775390625, 'eval/top-5-acc': 0.9778645833333334, 'eval/precision': 0.6833615563815761, 'eval/recall': 0.5291343736389772, 'eval/F1': 0.5493637653610376, 'eval/AUC': 0.8699539804689173}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 18:24:45,539 INFO] confusion matrix:
+[[9.17837079e-01 7.02247191e-04 6.46067416e-02 2.80898876e-03
+  0.00000000e+00 1.19382022e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10674157e-03]
+ [8.00000000e-02 5.65714286e-01 1.02857143e-01 2.85714286e-02
+  0.00000000e+00 1.88571429e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.55518946e-02 2.80065898e-02 7.39703460e-01 1.31795717e-02
+  4.94233937e-03 8.23723229e-02 1.15321252e-02 0.00000000e+00
+  0.00000000e+00 2.47116969e-02]
+ [1.31034483e-01 0.00000000e+00 6.20689655e-02 7.03448276e-01
+  0.00000000e+00 1.03448276e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.21621622e-01 0.00000000e+00 1.48648649e-01 0.00000000e+00
+  5.27027027e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.02702703e-01]
+ [5.65110565e-02 3.68550369e-02 8.10810811e-02 1.96560197e-02
+  0.00000000e+00 7.56756757e-01 4.42260442e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [4.34782609e-02 1.08695652e-02 3.26086957e-02 1.08695652e-02
+  0.00000000e+00 6.52173913e-02 8.36956522e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 4.00000000e-01 0.00000000e+00
+  0.00000000e+00 3.33333333e-01 0.00000000e+00 6.66666667e-02
+  0.00000000e+00 1.33333333e-01]
+ [4.73684211e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.26315789e-02]
+ [2.80701754e-01 1.75438596e-02 1.84210526e-01 0.00000000e+00
+  0.00000000e+00 8.77192982e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.12280702e-01]]
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 18:24:45,637 INFO] 48000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0012, device='cuda:0'), 'train/unsup_loss': tensor(0.0412, device='cuda:0'), 'train/total_loss': tensor(0.0424, device='cuda:0'), 'train/mask_ratio': tensor(0.0759, device='cuda:0'), 'lr': 0.007459897852519299, 'train/prefecth_time': 0.06181785583496094, 'train/run_time': 0.32378778076171877, 'eval/loss': tensor(1.5218, device='cuda:0'), 'eval/top-1-acc': 0.7906901041666666, 'eval/top-5-acc': 0.9801432291666666, 'eval/precision': 0.6980616598188651, 'eval/recall': 0.552639077380957, 'eval/F1': 0.5758610449958275, 'eval/AUC': 0.8873670127867844}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 18:29:34,315 INFO] confusion matrix:
+[[9.22752809e-01 7.02247191e-04 6.03932584e-02 3.51123596e-03
+  7.02247191e-04 9.83146067e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 2.10674157e-03]
+ [7.42857143e-02 5.65714286e-01 1.02857143e-01 2.85714286e-02
+  0.00000000e+00 1.94285714e-01 2.85714286e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [1.00494234e-01 2.47116969e-02 7.34761120e-01 1.31795717e-02
+  6.58978583e-03 8.23723229e-02 1.31795717e-02 0.00000000e+00
+  0.00000000e+00 2.47116969e-02]
+ [1.37931034e-01 0.00000000e+00 4.82758621e-02 7.10344828e-01
+  0.00000000e+00 1.03448276e-01 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.21621622e-01 0.00000000e+00 1.62162162e-01 0.00000000e+00
+  5.27027027e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.89189189e-01]
+ [5.89680590e-02 2.94840295e-02 8.84520885e-02 9.82800983e-03
+  0.00000000e+00 7.64127764e-01 4.42260442e-02 0.00000000e+00
+  0.00000000e+00 4.91400491e-03]
+ [4.34782609e-02 2.17391304e-02 3.26086957e-02 2.17391304e-02
+  0.00000000e+00 6.52173913e-02 8.15217391e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 4.00000000e-01 0.00000000e+00
+  0.00000000e+00 2.66666667e-01 0.00000000e+00 6.66666667e-02
+  0.00000000e+00 2.00000000e-01]
+ [4.73684211e-01 0.00000000e+00 4.73684211e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.26315789e-02]
+ [2.54385965e-01 1.75438596e-02 2.10526316e-01 0.00000000e+00
+  0.00000000e+00 9.64912281e-02 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.03508772e-01]]
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 18:29:34,414 INFO] 49000 iteration, USE_EMA: True, {'train/sup_loss': tensor(0.0003, device='cuda:0'), 'train/unsup_loss': tensor(0.0308, device='cuda:0'), 'train/total_loss': tensor(0.0310, device='cuda:0'), 'train/mask_ratio': tensor(0.0491, device='cuda:0'), 'lr': 0.006658414873424681, 'train/prefecth_time': 0.06264524841308594, 'train/run_time': 0.34002023315429686, 'eval/loss': tensor(1.5219, device='cuda:0'), 'eval/top-1-acc': 0.7923177083333334, 'eval/top-5-acc': 0.982421875, 'eval/precision': 0.6962389906839686, 'eval/recall': 0.5510120663608478, 'eval/F1': 0.5747824876669285, 'eval/AUC': 0.8906148156299292}, BEST_EVAL_ACC: 0.8414713541666666, at 10000 iters
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+/share/home/tj06072/.conda/envs/lan-pytorch/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1509: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+[2024-05-24 18:34:25,275 INFO] confusion matrix:
+[[9.24157303e-01 7.02247191e-04 5.75842697e-02 2.80898876e-03
+  1.40449438e-03 9.83146067e-03 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 3.51123596e-03]
+ [8.57142857e-02 5.54285714e-01 8.00000000e-02 2.85714286e-02
+  0.00000000e+00 2.22857143e-01 2.28571429e-02 0.00000000e+00
+  0.00000000e+00 5.71428571e-03]
+ [9.71993410e-02 2.47116969e-02 7.38056013e-01 1.48270181e-02
+  8.23723229e-03 7.24876442e-02 1.64744646e-02 0.00000000e+00
+  0.00000000e+00 2.80065898e-02]
+ [1.51724138e-01 0.00000000e+00 5.51724138e-02 7.10344828e-01
+  0.00000000e+00 8.27586207e-02 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [1.21621622e-01 0.00000000e+00 1.48648649e-01 0.00000000e+00
+  5.40540541e-01 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 1.89189189e-01]
+ [5.89680590e-02 2.21130221e-02 7.61670762e-02 1.47420147e-02
+  0.00000000e+00 7.81326781e-01 4.42260442e-02 0.00000000e+00
+  0.00000000e+00 2.45700246e-03]
+ [5.43478261e-02 3.26086957e-02 3.26086957e-02 4.34782609e-02
+  0.00000000e+00 8.69565217e-02 7.50000000e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00]
+ [6.66666667e-02 0.00000000e+00 4.00000000e-01 0.00000000e+00
+  0.00000000e+00 2.66666667e-01 0.00000000e+00 6.66666667e-02
+  0.00000000e+00 2.00000000e-01]
+ [5.26315789e-01 0.00000000e+00 4.21052632e-01 0.00000000e+00
+  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00
+  0.00000000e+00 5.26315789e-02]
+ [2.28070175e-01 1.75438596e-02 1.92982456e-01 0.00000000e+00
+  0.00000000e+00 1.05263158e-01 1.75438596e-02 0.00000000e+00
+  0.00000000e+00 4.38596491e-01]]
+WARNING:root:GPU 1 training is FINISHED
+[2024-05-24 18:34:25,571 INFO] model saved: ./saved_models/seed5/fixmatch_10_90/latest_model.pth
+WARNING:root:GPU 0 training is FINISHED
